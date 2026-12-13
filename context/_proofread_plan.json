@@ -19988,8 +19988,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：5 处：常驻、结巴拟声、标签顺序两处、Helluva Boss 专名"
         },
         {
           "seq": 1250,
@@ -20004,8 +20004,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：4 处：两处引号、年龄指向、结巴拟声"
         },
         {
           "seq": 1251,
@@ -20020,8 +20020,8 @@
           "same": 1,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：14 处：中文引号统一为「」"
         },
         {
           "seq": 1252,
@@ -20036,8 +20036,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：0 处：逐句复核无改动"
         },
         {
           "seq": 1253,
@@ -20052,8 +20052,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：8 处：口误句、代词、习语、英文残留等"
         },
         {
           "seq": 1254,
@@ -20068,8 +20068,8 @@
           "same": 1,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：4 处：醉态拟声、head start、if I didn't know better、指代"
         },
         {
           "seq": 1255,
@@ -20084,8 +20084,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：32 处：清除醉态拉丁字母残留、标签顺序、沙发床等"
         },
         {
           "seq": 1256,
@@ -20100,8 +20100,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：5 处：短信断句、your age、双重否定、习语、代词"
         },
         {
           "seq": 1257,
@@ -20116,8 +20116,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：10 处：接话、标签顺序、醉态残留、sex object、时态、短信"
         },
         {
           "seq": 1258,
@@ -20132,8 +20132,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：4 处：tell 方向、Do I think 主语、代词、propaganda"
         },
         {
           "seq": 1259,
@@ -20148,8 +20148,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：2 处：partners、docking"
         },
         {
           "seq": 1260,
@@ -20164,8 +20164,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：4 处：sex-averse、hard、burden 主语、does 指代"
         },
         {
           "seq": 1261,
@@ -20180,8 +20180,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：2 处：roll over、It wouldn't"
         },
         {
           "seq": 1262,
@@ -27191,6 +27191,6 @@
     }
   ],
   "status_source": "_reread_progress.json（按事件 label 重算，原机检 done 状态作废）",
-  "done_total": 1248,
-  "pending_total": 449
+  "done_total": 1261,
+  "pending_total": 436
 }
