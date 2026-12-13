@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 1001,
-  "cursor_label": "yasuspring2",
+  "cursor_seq": 1014,
+  "cursor_label": "beachfive12",
   "done": [
     "amidate35",
     "amidorm20",
@@ -1004,12 +1004,25 @@
     "utaspring1",
     "utaspring2",
     "yasuspring1",
-    "yasuspring2"
+    "yasuspring2",
+    "yasuspring3",
+    "beachfive1",
+    "beachfive2",
+    "beachfive3",
+    "beachfive4",
+    "beachfive5",
+    "beachfive6",
+    "beachfive7",
+    "beachfive8",
+    "beachfive9",
+    "beachfive10",
+    "beachfive11",
+    "beachfive12"
   ],
-  "done_count": 1002,
-  "remaining_main": 363,
+  "done_count": 1015,
+  "remaining_main": 350,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "d8e92d0"
+  "last_commit": "90be65e"
 }
