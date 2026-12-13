@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 871,
-  "cursor_label": "halloweenfour11",
+  "cursor_seq": 884,
+  "cursor_label": "springtime2",
   "done": [
     "amidate35",
     "amidorm20",
@@ -874,12 +874,25 @@
     "halloweenfour8",
     "halloweenfour9",
     "halloweenfour10",
-    "halloweenfour11"
+    "halloweenfour11",
+    "halloweenfour12",
+    "halloweenfour13",
+    "halloweenfour14",
+    "amilust50",
+    "halloweenfour15",
+    "halloweenfour16",
+    "resetsix1",
+    "resetsix2",
+    "resetsix3",
+    "resetsix4",
+    "rainking",
+    "springtime1",
+    "springtime2"
   ],
-  "done_count": 872,
-  "remaining_main": 493,
+  "done_count": 885,
+  "remaining_main": 480,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "revert-machine-mark"
+  "last_commit": "d027032"
 }
