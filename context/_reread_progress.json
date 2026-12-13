@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 1209,
-  "cursor_label": "beachsixtsuneyo1",
+  "cursor_seq": 1222,
+  "cursor_label": "undeservedfuture8",
   "done": [
     "amidate35",
     "amidorm20",
@@ -1212,12 +1212,25 @@
     "beachsix4",
     "beachsix5",
     "beachsixmakoto2",
-    "beachsixtsuneyo1"
+    "beachsixtsuneyo1",
+    "beachsixtsuneyo2",
+    "beachsix6",
+    "beachsix7",
+    "swimtrip2",
+    "beachsix8",
+    "undeservedfuture1",
+    "undeservedfuture2",
+    "undeservedfuture3",
+    "undeservedfuture4",
+    "undeservedfuture5",
+    "undeservedfuture6",
+    "undeservedfuture7",
+    "undeservedfuture8"
   ],
-  "done_count": 1210,
-  "remaining_main": 155,
+  "done_count": 1223,
+  "remaining_main": 142,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "488d08e"
+  "last_commit": "a95e522"
 }
