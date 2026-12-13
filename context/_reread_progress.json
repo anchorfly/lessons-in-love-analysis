@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（第二十四批起点 seq185 起）",
-  "cursor_seq": 857,
-  "cursor_label": "utadorm40p2",
+  "cursor_seq": 870,
+  "cursor_label": "halloweenfour10",
   "done": [
     "amidate35",
     "amidorm20",
@@ -860,12 +860,25 @@
     "utaspecial35",
     "utadate35",
     "utadorm40p1",
-    "utadorm40p2"
+    "utadorm40p2",
+    "wakanadate25p1",
+    "wakanadate25p2",
+    "wakanadate25p3",
+    "halloweenfour1",
+    "halloweenfour2",
+    "halloweenfour3",
+    "halloweenfour4",
+    "halloweenfour5",
+    "halloweenfour6",
+    "halloweenfour7",
+    "halloweenfour8",
+    "halloweenfour9",
+    "halloweenfour10"
   ],
-  "done_count": 858,
+  "done_count": 871,
   "remaining_main": 1175,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "2121c18"
+  "last_commit": "cca3746"
 }
