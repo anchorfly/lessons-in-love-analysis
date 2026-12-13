@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（第二十四批起点 seq185 起）",
-  "cursor_seq": 870,
-  "cursor_label": "halloweenfour10",
+  "cursor_seq": 871,
+  "cursor_label": "halloweenfour11",
   "done": [
     "amidate35",
     "amidorm20",
@@ -873,12 +873,13 @@
     "halloweenfour7",
     "halloweenfour8",
     "halloweenfour9",
-    "halloweenfour10"
+    "halloweenfour10",
+    "halloweenfour11"
   ],
-  "done_count": 871,
+  "done_count": 872,
   "remaining_main": 1175,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "cca3746"
+  "last_commit": "3315d13"
 }
