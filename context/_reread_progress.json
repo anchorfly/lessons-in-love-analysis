@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 962,
-  "cursor_label": "sportswars20",
+  "cursor_seq": 975,
+  "cursor_label": "kaoricamp2",
   "done": [
     "amidate35",
     "amidorm20",
@@ -965,12 +965,25 @@
     "sportswars17",
     "sportswars18",
     "sportswars19",
-    "sportswars20"
+    "sportswars20",
+    "makicamp1",
+    "amicamp1",
+    "saracamp1",
+    "yukicamp1",
+    "makicamp2",
+    "yukicamp2",
+    "kaoricamp1",
+    "naocamp1",
+    "mollycamp1",
+    "amicamp2",
+    "harukacamp1",
+    "naocamp2",
+    "kaoricamp2"
   ],
-  "done_count": 963,
-  "remaining_main": 402,
+  "done_count": 976,
+  "remaining_main": 389,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "aafb8ae"
+  "last_commit": "a7f06f1"
 }
