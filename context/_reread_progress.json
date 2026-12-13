@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 1170,
-  "cursor_label": "nikispring5",
+  "cursor_seq": 1183,
+  "cursor_label": "kaorispring2",
   "done": [
     "amidate35",
     "amidorm20",
@@ -1173,12 +1173,25 @@
     "nikispring4",
     "amispring2",
     "norikospring3",
-    "nikispring5"
+    "nikispring5",
+    "norikospring4",
+    "norikospring5",
+    "nikispring6",
+    "amispring3",
+    "yukispring5",
+    "yumispring7",
+    "chikaspring8",
+    "tsukasaspring5",
+    "chinamispring5",
+    "chinamispring6",
+    "futabaspring2",
+    "kaorispring1",
+    "kaorispring2"
   ],
-  "done_count": 1171,
-  "remaining_main": 194,
+  "done_count": 1184,
+  "remaining_main": 181,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "46212d4"
+  "last_commit": "45f22ab"
 }
