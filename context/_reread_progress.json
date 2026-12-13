@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 1157,
-  "cursor_label": "ayanespring2",
+  "cursor_seq": 1170,
+  "cursor_label": "nikispring5",
   "done": [
     "amidate35",
     "amidorm20",
@@ -1160,12 +1160,25 @@
     "nodokathontwo2",
     "nodokathontwo3",
     "dormwarsfive14",
-    "ayanespring2"
+    "ayanespring2",
+    "ayanespring3",
+    "mayaspring1",
+    "mayaspring2",
+    "mayaspring3",
+    "saraspring3",
+    "saraspring4",
+    "saraspring5",
+    "yukispring3",
+    "yukispring4",
+    "nikispring4",
+    "amispring2",
+    "norikospring3",
+    "nikispring5"
   ],
-  "done_count": 1158,
-  "remaining_main": 207,
+  "done_count": 1171,
+  "remaining_main": 194,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "619e07f"
+  "last_commit": "46212d4"
 }
