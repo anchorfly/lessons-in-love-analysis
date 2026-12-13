@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 1079,
-  "cursor_label": "christmasfive1",
+  "cursor_seq": 1092,
+  "cursor_label": "christmaskirin2",
   "done": [
     "amidate35",
     "amidorm20",
@@ -1082,12 +1082,25 @@
     "halloweenfive16",
     "halloweenfive17",
     "alexisevent",
-    "christmasfive1"
+    "christmasfive1",
+    "christmasfive2",
+    "christmasfive3",
+    "christmasfive4",
+    "christmasfive5",
+    "christmasfive6",
+    "christmasfive7",
+    "christmasfive8",
+    "futabalust40",
+    "christmasimani1",
+    "christmasimani2",
+    "christmasimani3",
+    "christmaskirin1",
+    "christmaskirin2"
   ],
-  "done_count": 1080,
-  "remaining_main": 285,
+  "done_count": 1093,
+  "remaining_main": 272,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "d9a59b4"
+  "last_commit": "da7eee0"
 }
