@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 1053,
-  "cursor_label": "halloweenfive6",
+  "cursor_seq": 1066,
+  "cursor_label": "halloweenfive11",
   "done": [
     "amidate35",
     "amidorm20",
@@ -1056,12 +1056,25 @@
     "halloweentsuneyo1",
     "halloweenfive5",
     "halloweennodoka1",
-    "halloweenfive6"
+    "halloweenfive6",
+    "halloweennao1",
+    "halloweennao2",
+    "halloweenkaori1",
+    "halloweenkaori2",
+    "halloweenfive7",
+    "endofgameworld",
+    "postfreddeathscene",
+    "halloweenfive9",
+    "halloweenayane1",
+    "halloweenfive10",
+    "halloweenmaya1",
+    "halloweenmakoto2",
+    "halloweenfive11"
   ],
-  "done_count": 1054,
-  "remaining_main": 311,
+  "done_count": 1067,
+  "remaining_main": 298,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "ffc43b7"
+  "last_commit": "552ee0a"
 }
