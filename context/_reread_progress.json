@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 1144,
-  "cursor_label": "dormwarsfive7",
+  "cursor_seq": 1157,
+  "cursor_label": "ayanespring2",
   "done": [
     "amidate35",
     "amidorm20",
@@ -1147,12 +1147,25 @@
     "dormwarsfive4",
     "dormwarsfive5",
     "dormwarsfive6",
-    "dormwarsfive7"
+    "dormwarsfive7",
+    "dormwarsfive8",
+    "dormwarsfive9",
+    "dormwarsfive10",
+    "dormwarsfiveio1",
+    "dormwarsfiverin1",
+    "dormwarsfive11",
+    "dormwarsfive12",
+    "dormwarsfive13",
+    "nodokathontwo1",
+    "nodokathontwo2",
+    "nodokathontwo3",
+    "dormwarsfive14",
+    "ayanespring2"
   ],
-  "done_count": 1145,
-  "remaining_main": 220,
+  "done_count": 1158,
+  "remaining_main": 207,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "1c34561"
+  "last_commit": "619e07f"
 }
