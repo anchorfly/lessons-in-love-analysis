@@ -15620,8 +15620,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：2 处：打给她、谈恋爱"
         },
         {
           "seq": 977,
@@ -15636,8 +15636,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：1 处：身体状态"
         },
         {
           "seq": 978,
@@ -15652,8 +15652,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：0 处：逐句复核无改动"
         },
         {
           "seq": 979,
@@ -15668,8 +15668,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：9 处：敬称错位"
         },
         {
           "seq": 980,
@@ -15684,8 +15684,8 @@
           "same": 5,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：2 处：敬称错位"
         },
         {
           "seq": 981,
@@ -15700,8 +15700,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：2 处：又打来、肩膀"
         },
         {
           "seq": 982,
@@ -15716,8 +15716,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：0 处：逐句复核无改动"
         },
         {
           "seq": 983,
@@ -15732,8 +15732,8 @@
           "same": 2,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：2 处：说法、关爱"
         },
         {
           "seq": 984,
@@ -15748,8 +15748,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：5 处：性事、还是不行、在乎的人、一贯、目光"
         },
         {
           "seq": 985,
@@ -15764,8 +15764,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：2 处：说不定、各执一词"
         },
         {
           "seq": 986,
@@ -15780,8 +15780,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：2 处：高潮、女人"
         },
         {
           "seq": 987,
@@ -15796,8 +15796,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：4 处：去你的、我要"
         },
         {
           "seq": 988,
@@ -15812,8 +15812,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：7 处：成真、操我、珍视、看得出、公平、笑话、而不"
         },
         {
           "seq": 989,
@@ -27191,6 +27191,6 @@
     }
   ],
   "status_source": "_reread_progress.json（按事件 label 重算，原机检 done 状态作废）",
-  "done_total": 975,
-  "pending_total": 722
+  "done_total": 988,
+  "pending_total": 709
 }
