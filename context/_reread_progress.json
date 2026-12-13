@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 936,
-  "cursor_label": "tsukasaspring2",
+  "cursor_seq": 949,
+  "cursor_label": "sportswars7",
   "done": [
     "amidate35",
     "amidorm20",
@@ -939,12 +939,25 @@
     "otohaspring3",
     "tsubasaspring1",
     "tsukasaspring1",
-    "tsukasaspring2"
+    "tsukasaspring2",
+    "tsukasaspring3",
+    "tsuneyospring1",
+    "tsuneyospring2",
+    "tsuneyospring3",
+    "yumispring1",
+    "yumispring2",
+    "sportswars1",
+    "sportswars2",
+    "sportswars3",
+    "sportswars4",
+    "sportswars5",
+    "sportswars6",
+    "sportswars7"
   ],
-  "done_count": 937,
-  "remaining_main": 428,
+  "done_count": 950,
+  "remaining_main": 415,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "bc669dd"
+  "last_commit": "b820faf"
 }
