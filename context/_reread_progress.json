@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 1235,
-  "cursor_label": "yasuchristmalloween1",
+  "cursor_seq": 1248,
+  "cursor_label": "mayachristmalloween3",
   "done": [
     "amidate35",
     "amidorm20",
@@ -1238,12 +1238,25 @@
     "undeservedfuture18",
     "christmalloween1",
     "christmalloween2",
-    "yasuchristmalloween1"
+    "yasuchristmalloween1",
+    "christmalloween3",
+    "christmalloween4",
+    "chikachristmalloween1",
+    "harukachristmalloween1",
+    "yasuchristmalloween2",
+    "chikachristmalloween2",
+    "nodokachristmalloween1",
+    "nodokachristmalloween2",
+    "nodokachristmalloween3",
+    "mayachristmalloween1",
+    "christmalloween5",
+    "mayachristmalloween2",
+    "mayachristmalloween3"
   ],
-  "done_count": 1236,
-  "remaining_main": 129,
+  "done_count": 1249,
+  "remaining_main": 116,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "76f4859"
+  "last_commit": "2e71b6c"
 }
