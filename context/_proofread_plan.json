@@ -20404,8 +20404,8 @@
           "same": 6,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：22 处：习语、方向、标签与 Daddy 拟声"
         },
         {
           "seq": 1276,
@@ -20420,8 +20420,8 @@
           "same": 1,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：29 处：语序、误译、指代与标签"
         },
         {
           "seq": 1277,
@@ -20436,8 +20436,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：4 处：指代与句子完整"
         },
         {
           "seq": 1278,
@@ -20452,8 +20452,8 @@
           "same": 1,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：18 处：引号格式、误译与量词"
         },
         {
           "seq": 1279,
@@ -20468,8 +20468,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：9 处：口误标点、习语与指代"
         },
         {
           "seq": 1280,
@@ -20484,8 +20484,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：12 处：everyone、引号与语序"
         },
         {
           "seq": 1281,
@@ -20500,8 +20500,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：12 处：文字游戏、翻译与搭配"
         },
         {
           "seq": 1282,
@@ -20516,8 +20516,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：12 处：习语、语序与语气"
         },
         {
           "seq": 1283,
@@ -20532,8 +20532,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：12 处：比喻、语序与指代"
         },
         {
           "seq": 1284,
@@ -20548,8 +20548,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：13 处：cum、衣钵、称呼与占位符"
         },
         {
           "seq": 1285,
@@ -20564,8 +20564,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：4 处：姐妹、Whoo boy、going to town 与好奇心"
         },
         {
           "seq": 1286,
@@ -20580,8 +20580,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：3 处：占位符、take 与习语"
         },
         {
           "seq": 1287,
@@ -20596,8 +20596,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：11 处：spill、shogun、手铐、结论与 bandage"
         },
         {
           "seq": 1288,
@@ -27191,6 +27191,6 @@
     }
   ],
   "status_source": "_reread_progress.json（按事件 label 重算，原机检 done 状态作废）",
-  "done_total": 1274,
-  "pending_total": 423
+  "done_total": 1287,
+  "pending_total": 410
 }
