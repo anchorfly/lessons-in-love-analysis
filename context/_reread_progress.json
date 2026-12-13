@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 910,
-  "cursor_label": "rinspring1",
+  "cursor_seq": 923,
+  "cursor_label": "karinspring1",
   "done": [
     "amidate35",
     "amidorm20",
@@ -913,12 +913,25 @@
     "springend4",
     "springend5",
     "chikaspring1",
-    "rinspring1"
+    "rinspring1",
+    "sanaspring1",
+    "sanaspring2",
+    "sanaspring3",
+    "chikaspring2",
+    "chinamispring1",
+    "chinamispring2",
+    "amispring1",
+    "chikaspring3",
+    "osakospring1",
+    "osakospring2",
+    "osakospring3",
+    "rinspring2",
+    "karinspring1"
   ],
-  "done_count": 911,
-  "remaining_main": 454,
+  "done_count": 924,
+  "remaining_main": 441,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "45102cf"
+  "last_commit": "8a1297c"
 }
