@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 1040,
-  "cursor_label": "yukispring1",
+  "cursor_seq": 1053,
+  "cursor_label": "halloweenfive6",
   "done": [
     "amidate35",
     "amidorm20",
@@ -1043,12 +1043,25 @@
     "tsubasaspring3",
     "wakanaspring3",
     "wakanaspring4",
-    "yukispring1"
+    "yukispring1",
+    "yukispring2",
+    "yumispring3",
+    "halloweenfive1",
+    "halloweenfive2",
+    "halloweenmakoto1",
+    "halloweenfive3",
+    "halloweenami1",
+    "halloweenfive4",
+    "halloweenyasu1",
+    "halloweentsuneyo1",
+    "halloweenfive5",
+    "halloweennodoka1",
+    "halloweenfive6"
   ],
-  "done_count": 1041,
-  "remaining_main": 324,
+  "done_count": 1054,
+  "remaining_main": 311,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "c4970c9"
+  "last_commit": "ffc43b7"
 }
