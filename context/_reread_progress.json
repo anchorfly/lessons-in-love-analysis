@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 1508,
-  "cursor_label": "norikospringmorninggen",
+  "cursor_seq": 1521,
+  "cursor_label": "ramengen",
   "done": [
     "amidate35",
     "amidorm20",
@@ -1511,12 +1511,25 @@
     "norikoinvitegen",
     "norikomorninggen",
     "norikospringconveniencegen",
-    "norikospringmorninggen"
+    "norikospringmorninggen",
+    "norikosummer2conveniencegen",
+    "norikosummer2morninggen",
+    "norikosummer2noongen",
+    "osakodojogen",
+    "osakospringdivegen",
+    "osakospringdojogen",
+    "osakosummer2dojogen",
+    "otohadormgen",
+    "otohahallgen",
+    "otohaparkgen",
+    "otohaspringparkgen",
+    "otohasummer2streetsgen",
+    "ramengen"
   ],
-  "done_count": 1509,
+  "done_count": 1522,
   "remaining_main": 0,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "d3b0d13"
+  "last_commit": "eb9dbba"
 }
