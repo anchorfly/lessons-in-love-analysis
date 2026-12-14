@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 1365,
-  "cursor_label": "amidormgen",
+  "cursor_seq": 1378,
+  "cursor_label": "ayanespringnightgen",
   "done": [
     "amidate35",
     "amidorm20",
@@ -1368,12 +1368,25 @@
     "beachsevenimani1",
     "beachseven4intro",
     "beachseven5",
-    "amidormgen"
+    "amidormgen",
+    "amiinvitegen",
+    "amimaidgen",
+    "amispringmaidgen",
+    "amispringnightgen",
+    "amispringnoongen",
+    "amisummer2maidgen",
+    "amisummer2nightgen",
+    "amisummer2noongen",
+    "ayanedormgen",
+    "ayaneinvitegen",
+    "ayanemorninggen2",
+    "ayanespringmorninggen",
+    "ayanespringnightgen"
   ],
-  "done_count": 1366,
+  "done_count": 1379,
   "remaining_main": 0,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "32bd313"
+  "last_commit": "c43eceb"
 }
