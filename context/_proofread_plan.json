@@ -20820,8 +20820,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：8 处：条件反转、fuckery、引号与指代"
         },
         {
           "seq": 1302,
@@ -20836,8 +20836,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：7 处：soiled、比较句、Hell 语序、引号与 Sekai"
         },
         {
           "seq": 1303,
@@ -20852,8 +20852,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：9 处：不育祈祷、喊叫拉长、空格、独生子与您"
         },
         {
           "seq": 1304,
@@ -20868,8 +20868,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：3 处：品牌冒号与拉长喊叫"
         },
         {
           "seq": 1305,
@@ -20884,8 +20884,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：7 处：relations、Go、重复句、性热、Chicken Chosokabe 与 c\" 残留"
         },
         {
           "seq": 1306,
@@ -20900,8 +20900,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：5 处：爸爸空格、when you're younger 与拉长喊叫"
         },
         {
           "seq": 1307,
@@ -20916,8 +20916,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：3 处：广告回归语序、more than Maya 与 do anything with you"
         },
         {
           "seq": 1308,
@@ -20932,8 +20932,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：逐句读完，无需修改"
         },
         {
           "seq": 1309,
@@ -20948,8 +20948,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：3 处：timeout、motley crew 与您/别跟我说话"
         },
         {
           "seq": 1310,
@@ -20964,8 +20964,8 @@
           "same": 5,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：1 处：Gilmore Girls 译名"
         },
         {
           "seq": 1311,
@@ -20980,8 +20980,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：3 处：models、hentai 与 fraternization"
         },
         {
           "seq": 1312,
@@ -20996,8 +20996,8 @@
           "same": 2,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：2 处：eggy switch 与 Pleeeeeease"
         },
         {
           "seq": 1313,
@@ -21012,8 +21012,8 @@
           "same": 8,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：6 处：数码兽译名、No 拉长与人名大小写"
         },
         {
           "seq": 1314,
@@ -27191,6 +27191,6 @@
     }
   ],
   "status_source": "_reread_progress.json（按事件 label 重算，原机检 done 状态作废）",
-  "done_total": 1300,
-  "pending_total": 397
+  "done_total": 1313,
+  "pending_total": 384
 }

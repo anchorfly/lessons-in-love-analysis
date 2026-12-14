@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 1300,
-  "cursor_label": "utaspring6",
+  "cursor_seq": 1313,
+  "cursor_label": "dormwarssix9",
   "done": [
     "amidate35",
     "amidorm20",
@@ -1303,12 +1303,25 @@
     "saraspring6",
     "sanaspring6",
     "saraspring7",
-    "utaspring6"
+    "utaspring6",
+    "utaspring7",
+    "utaspring8",
+    "dormwarssix1",
+    "dormwarssix2",
+    "dormwarssix3",
+    "dormwarssix4",
+    "dormwarssix5",
+    "dormwarssix6",
+    "dormwarssixniki1",
+    "dormwarssixnodoka1",
+    "dormwarssix7",
+    "dormwarssix8",
+    "dormwarssix9"
   ],
-  "done_count": 1301,
-  "remaining_main": 64,
+  "done_count": 1314,
+  "remaining_main": 51,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "26ccdd5"
+  "last_commit": "2e39399"
 }
