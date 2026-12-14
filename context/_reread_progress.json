@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 1664,
-  "cursor_label": "ringymselfie",
+  "cursor_seq": 1677,
+  "cursor_label": "norikonude1",
   "done": [
     "amidate35",
     "amidorm20",
@@ -1667,12 +1667,25 @@
     "mikupic2",
     "futabanude1",
     "futabanude2",
-    "ringymselfie"
+    "ringymselfie",
+    "rinnude2",
+    "aminude1",
+    "aminude2",
+    "mayanude1",
+    "mollyhalloween4nude",
+    "mollyhalloween5nude",
+    "tsuneyofirstnude",
+    "utanude1",
+    "nodokapic1",
+    "nodokapic2",
+    "nodokashowernude",
+    "otoharinnude",
+    "norikonude1"
   ],
-  "done_count": 1665,
+  "done_count": 1678,
   "remaining_main": 0,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "23b3125"
+  "last_commit": "38b1afd"
 }
