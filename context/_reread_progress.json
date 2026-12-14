@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 1586,
-  "cursor_label": "yumisummer2streetsgen",
+  "cursor_seq": 1599,
+  "cursor_label": "tsuneyofeb2023pic",
   "done": [
     "amidate35",
     "amidorm20",
@@ -1589,12 +1589,25 @@
     "yumispringnightgen",
     "yumispringstreetsgen",
     "yumisummer2nightgen",
-    "yumisummer2streetsgen"
+    "yumisummer2streetsgen",
+    "prisonercommentary",
+    "nov2022kirinanim",
+    "nov2022ayaneanim",
+    "nikinovpic",
+    "straycatcommentary",
+    "dec2022futabaanim",
+    "bluejaycommentary",
+    "jan2023mayaanim",
+    "utajan2023pic",
+    "deliriumcommentary",
+    "feb2023chinamianim",
+    "norikofeb2023pic",
+    "tsuneyofeb2023pic"
   ],
-  "done_count": 1587,
+  "done_count": 1600,
   "remaining_main": 0,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "19f37b4"
+  "last_commit": "b5ecfda"
 }
