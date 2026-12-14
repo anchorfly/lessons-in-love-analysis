@@ -23323,8 +23323,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：1 处：补全「[无聊]的人」标签"
         },
         {
           "seq": 1458,
@@ -23339,8 +23339,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：0 处：逐句复核无改动"
         },
         {
           "seq": 1459,
@@ -23355,8 +23355,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：0 处：逐句复核无改动"
         },
         {
           "seq": 1460,
@@ -23371,8 +23371,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：1 处：sentimental 由「异常感性地」改为「一反常态地动情」"
         },
         {
           "seq": 1461,
@@ -23387,8 +23387,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：0 处：逐句复核无改动"
         },
         {
           "seq": 1462,
@@ -23403,8 +23403,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：0 处：逐句复核无改动"
         },
         {
           "seq": 1463,
@@ -23419,8 +23419,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：0 处：逐句复核无改动"
         },
         {
           "seq": 1464,
@@ -23435,8 +23435,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：0 处：逐句复核无改动"
         },
         {
           "seq": 1465,
@@ -23451,8 +23451,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：0 处：逐句复核无改动"
         },
         {
           "seq": 1466,
@@ -23467,8 +23467,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：0 处：逐句复核无改动"
         },
         {
           "seq": 1467,
@@ -23483,8 +23483,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：0 处：逐句复核无改动"
         },
         {
           "seq": 1468,
@@ -23499,8 +23499,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：0 处：逐句复核无改动"
         },
         {
           "seq": 1469,
@@ -23515,8 +23515,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：0 处：逐句复核无改动"
         },
         {
           "seq": 1470,
@@ -27191,6 +27191,6 @@
     }
   ],
   "status_source": "_reread_progress.json（按事件 label 重算，原机检 done 状态作废）",
-  "done_total": 1456,
-  "pending_total": 241
+  "done_total": 1469,
+  "pending_total": 228
 }
