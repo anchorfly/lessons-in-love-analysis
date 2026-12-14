@@ -39,7 +39,8 @@
  */
 const CACHE_IMG = 'lil-img-v1';   // 图片：版本锁死，永不 bump、永不失效
 const CACHE_EVT = 'lil-evt-v8';   // 事件译文 JSON：v9 兜底 bump 到 v7；日常失效仍靠 evtver 精准删条目
-const CACHE_DOC = 'lil-doc-v206';   // v112=撤销一批未上线的页面改动   // HTML 外壳等：网络优先(1.2s 超时回退缓存)。
+const CACHE_DOC = 'lil-doc-v207';   // v112=撤销一批未上线的页面改动   // HTML 外壳等：网络优先(1.2s 超时回退缓存)。
+                                  //       v207=tsuneyospring3 恢复创意标题
                                   //       v206=短信标题统一编号式（短信N / Message N）+ Tribadism 改译磨豆腐
                                   //       v205=全量校对标题翻译（39 条修正）
                                   //       v204=语言按钮固定「中文 / English / 对照」（英文模式也不翻译）
