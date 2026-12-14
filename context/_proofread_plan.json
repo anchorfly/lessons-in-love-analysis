@@ -25618,8 +25618,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：1 处：修补「真实姓名在此刻被隐去」方括号"
         },
         {
           "seq": 1601,
@@ -25634,8 +25634,8 @@
           "same": 2,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：0 处：逐句复核无改动"
         },
         {
           "seq": 1602,
@@ -25650,8 +25650,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：0 处：逐句复核无改动"
         },
         {
           "seq": 1603,
@@ -25666,8 +25666,8 @@
           "same": 1,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：0 处：逐句复核无改动"
         },
         {
           "seq": 1604,
@@ -25682,8 +25682,8 @@
           "same": 2,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：0 处：逐句复核无改动"
         },
         {
           "seq": 1605,
@@ -25698,8 +25698,8 @@
           "same": 3,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：0 处：逐句复核无改动"
         },
         {
           "seq": 1606,
@@ -25714,8 +25714,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：3 处：Yes 误译「确定」改「是的」；suck 两处由「舔」改「含」"
         },
         {
           "seq": 1607,
@@ -25730,8 +25730,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：1 处：ethical abduction 由「道德绑架」改为「有道德的绑架」"
         },
         {
           "seq": 1608,
@@ -25746,8 +25746,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：3 处：Tell 'em 改「告诉他们」；Yes 误译「去」改「是」；I didn't 改「我事先并不知道」"
         },
         {
           "seq": 1609,
@@ -25762,8 +25762,8 @@
           "same": 2,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：0 处：逐句复核无改动"
         },
         {
           "seq": 1610,
@@ -25778,8 +25778,8 @@
           "same": 1,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：4 处：its mother 歧义改「它的妈妈」；No/No? 改「不行/不行吗」；Miss Watabe 统一「Watabe 老师」"
         },
         {
           "seq": 1611,
@@ -25794,8 +25794,8 @@
           "same": 11,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：2 处：anything I can do 语序；Into what 误译「变成什么」改「对什么有兴趣」"
         },
         {
           "seq": 1612,
@@ -25810,8 +25810,8 @@
           "same": 5,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：5 处：等父母去公交站；It's fine 改「还……行吧」；not that 补否定；Arrangement here 改「安排本人」；get out of system 改「发泄」"
         },
         {
           "seq": 1613,
@@ -27191,6 +27191,6 @@
     }
   ],
   "status_source": "_reread_progress.json（按事件 label 重算，原机检 done 状态作废）",
-  "done_total": 1599,
-  "pending_total": 98
+  "done_total": 1612,
+  "pending_total": 85
 }

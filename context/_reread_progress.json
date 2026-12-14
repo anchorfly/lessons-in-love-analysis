@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 1599,
-  "cursor_label": "tsuneyofeb2023pic",
+  "cursor_seq": 1612,
+  "cursor_label": "foreveryoungep3",
   "done": [
     "amidate35",
     "amidorm20",
@@ -1602,12 +1602,25 @@
     "deliriumcommentary",
     "feb2023chinamianim",
     "norikofeb2023pic",
-    "tsuneyofeb2023pic"
+    "tsuneyofeb2023pic",
+    "tththcommentary",
+    "march2023nikianim",
+    "march2023saraanim",
+    "april2023amianim",
+    "mikuapril2023pic",
+    "june2023tsukasaanim",
+    "mayajune2023pic",
+    "tsubasajune2023pic",
+    "aug2023commentary",
+    "aug2023anim",
+    "foreveryoungep1",
+    "foreveryoungep2",
+    "foreveryoungep3"
   ],
-  "done_count": 1600,
+  "done_count": 1613,
   "remaining_main": 0,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "b5ecfda"
+  "last_commit": "8e6f44e"
 }
