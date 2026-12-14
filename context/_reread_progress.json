@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 1547,
-  "cursor_label": "toukastreetsgen",
+  "cursor_seq": 1560,
+  "cursor_label": "utahallgen",
   "done": [
     "amidate35",
     "amidorm20",
@@ -1550,12 +1550,25 @@
     "toukahallgen",
     "toukaspringarcherygen",
     "toukaspringnoongen",
-    "toukastreetsgen"
+    "toukastreetsgen",
+    "toukasummer2archerygen",
+    "tsubasaspringnightgen",
+    "tsubasasummer2noongen",
+    "tsuneyocallafternoongen",
+    "tsuneyocallmorninggen",
+    "tsuneyodormgen",
+    "tsuneyonightgen2",
+    "tsuneyospringarcherygen",
+    "tsuneyospringramengen",
+    "tsuneyosummer2archerygen",
+    "tsuneyosummer2ramengen",
+    "utadormgen",
+    "utahallgen"
   ],
-  "done_count": 1548,
+  "done_count": 1561,
   "remaining_main": 0,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "15b9d45"
+  "last_commit": "5de43a7"
 }
