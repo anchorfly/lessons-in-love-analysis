@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 1313,
-  "cursor_label": "dormwarssix9",
+  "cursor_seq": 1326,
+  "cursor_label": "tsubasaspring8",
   "done": [
     "amidate35",
     "amidorm20",
@@ -1316,12 +1316,25 @@
     "dormwarssixnodoka1",
     "dormwarssix7",
     "dormwarssix8",
-    "dormwarssix9"
+    "dormwarssix9",
+    "dormwarssix10",
+    "dormwarssix11",
+    "dormwarssixmaya1",
+    "dormwarssixsara1",
+    "dormwarssix12",
+    "postwarsix1",
+    "futabaspring3",
+    "futabaspring4",
+    "otohaspring5",
+    "otohaspring6",
+    "otohaspring7",
+    "tsubasaspring7",
+    "tsubasaspring8"
   ],
-  "done_count": 1314,
-  "remaining_main": 51,
+  "done_count": 1327,
+  "remaining_main": 38,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "2e39399"
+  "last_commit": "08de741"
 }
