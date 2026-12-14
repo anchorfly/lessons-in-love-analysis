@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 1690,
-  "cursor_label": "kaoriocelot1",
+  "cursor_seq": 1697,
+  "cursor_label": "rikanude1",
   "done": [
     "amidate35",
     "amidorm20",
@@ -1693,12 +1693,19 @@
     "harukachristmalloweennude",
     "kaoriturtle1",
     "kaoricassowary1",
-    "kaoriocelot1"
+    "kaoriocelot1",
+    "chinaminude1",
+    "karinnude1",
+    "nikinude1",
+    "nikinude2",
+    "tsukasanude1",
+    "imanipic1",
+    "rikanude1"
   ],
-  "done_count": 1691,
+  "done_count": 1698,
   "remaining_main": 0,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "a5c17a8"
+  "last_commit": "3f6d1ce"
 }

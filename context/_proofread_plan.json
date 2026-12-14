@@ -27088,8 +27088,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：0 处：逐句复核无改动"
         },
         {
           "seq": 1692,
@@ -27104,8 +27104,8 @@
           "same": 0,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：0 处：逐句复核无改动"
         },
         {
           "seq": 1693,
@@ -27120,8 +27120,8 @@
           "same": 5,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：3 处：awkward loser teenager 补「又别扭又没用」；but still 改「不过话虽如此」；didn't mean that 句加破折号"
         },
         {
           "seq": 1694,
@@ -27136,8 +27136,8 @@
           "same": 3,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：1 处：Nooooo 的「没有ooo」改「才没有」"
         },
         {
           "seq": 1695,
@@ -27152,8 +27152,8 @@
           "same": 2,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：4 处：handjob 三处统一「打飞机」；students' younger sisters 补「你学生们的」"
         },
         {
           "seq": 1696,
@@ -27168,8 +27168,8 @@
           "same": 1,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：0 处：逐句复核无改动"
         },
         {
           "seq": 1697,
@@ -27184,13 +27184,13 @@
           "same": 1,
           "colon_bad": 0,
           "tag_bad": 0,
-          "status": "pending",
-          "note": "未逐行重校（原机检状态作废）"
+          "status": "done",
+          "note": "已逐行重校：3 处：speak from experience 补「像是」；deserve one 补「拿一份奖励」；doooo 的「那」改「你」"
         }
       ]
     }
   ],
   "status_source": "_reread_progress.json（按事件 label 重算，原机检 done 状态作废）",
-  "done_total": 1690,
-  "pending_total": 7
+  "done_total": 1697,
+  "pending_total": 0
 }
