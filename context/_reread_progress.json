@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 1469,
-  "cursor_label": "makotosummer2porngen",
+  "cursor_seq": 1482,
+  "cursor_label": "mikusummer2nightgen",
   "done": [
     "amidate35",
     "amidorm20",
@@ -1472,12 +1472,25 @@
     "makotospringporngen",
     "makotosummer2morninggen",
     "makotosummer2poolgen",
-    "makotosummer2porngen"
+    "makotosummer2porngen",
+    "mallgen2",
+    "mayadormgen",
+    "mayanightgen",
+    "mayanoongen2",
+    "mayaspringshrinegen",
+    "mayaspringshrinegen2",
+    "mayasummer2shrinegen",
+    "mikudormgen",
+    "mikuinvitegen",
+    "mikusoccergen2",
+    "mikuspringnightgen",
+    "mikuspringpoolgen",
+    "mikusummer2nightgen"
   ],
-  "done_count": 1470,
+  "done_count": 1483,
   "remaining_main": 0,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "6c97b89"
+  "last_commit": "732fd91"
 }
