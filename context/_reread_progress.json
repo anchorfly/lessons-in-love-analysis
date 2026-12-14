@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 1612,
-  "cursor_label": "foreveryoungep3",
+  "cursor_seq": 1625,
+  "cursor_label": "hugfest25",
   "done": [
     "amidate35",
     "amidorm20",
@@ -1615,12 +1615,25 @@
     "aug2023anim",
     "foreveryoungep1",
     "foreveryoungep2",
-    "foreveryoungep3"
+    "foreveryoungep3",
+    "foreveryoungep4",
+    "rinfanfest25anim",
+    "bestshipfanfest25anim",
+    "idolsfanfest25anim",
+    "kaorifanfest25anim",
+    "iofanfest25pic",
+    "tnrcommentary",
+    "ilcervocommentary",
+    "summervacationep1",
+    "summervacationep2",
+    "summervacationep3",
+    "summervacationep4",
+    "hugfest25"
   ],
-  "done_count": 1613,
+  "done_count": 1626,
   "remaining_main": 0,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "8e6f44e"
+  "last_commit": "4535376"
 }
