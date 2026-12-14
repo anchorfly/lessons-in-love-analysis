@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 1573,
-  "cursor_label": "yasudormgen",
+  "cursor_seq": 1586,
+  "cursor_label": "yumisummer2streetsgen",
   "done": [
     "amidate35",
     "amidorm20",
@@ -1576,12 +1576,25 @@
     "wakanaspringnoongen",
     "wakanasummer2morninggen",
     "wakanasummer2nightgen",
-    "yasudormgen"
+    "yasudormgen",
+    "yasuhallgen",
+    "yasuspringchurchgen",
+    "yasusummer2chapelgen",
+    "yukispringbargen",
+    "yukispringbargen2",
+    "yukispringnoongen",
+    "yukisummer2bargen",
+    "yumidormgen",
+    "yuminoongen2",
+    "yumispringnightgen",
+    "yumispringstreetsgen",
+    "yumisummer2nightgen",
+    "yumisummer2streetsgen"
   ],
-  "done_count": 1574,
+  "done_count": 1587,
   "remaining_main": 0,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "63f252b"
+  "last_commit": "19f37b4"
 }
