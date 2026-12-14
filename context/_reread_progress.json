@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 1560,
-  "cursor_label": "utahallgen",
+  "cursor_seq": 1573,
+  "cursor_label": "yasudormgen",
   "done": [
     "amidate35",
     "amidorm20",
@@ -1563,12 +1563,25 @@
     "tsuneyosummer2archerygen",
     "tsuneyosummer2ramengen",
     "utadormgen",
-    "utahallgen"
+    "utahallgen",
+    "utamaidgen",
+    "utaspringarcherygen",
+    "utaspringmaidgen",
+    "utaspringnightgen",
+    "utasummer2archerygen",
+    "utasummer2maidgen",
+    "wakananightgen",
+    "wakanaspringdivegen",
+    "wakanaspringmorninggen",
+    "wakanaspringnoongen",
+    "wakanasummer2morninggen",
+    "wakanasummer2nightgen",
+    "yasudormgen"
   ],
-  "done_count": 1561,
+  "done_count": 1574,
   "remaining_main": 0,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "5de43a7"
+  "last_commit": "63f252b"
 }
