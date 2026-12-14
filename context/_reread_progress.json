@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 1326,
-  "cursor_label": "tsubasaspring8",
+  "cursor_seq": 1339,
+  "cursor_label": "makotospring4",
   "done": [
     "amidate35",
     "amidorm20",
@@ -1329,12 +1329,25 @@
     "otohaspring6",
     "otohaspring7",
     "tsubasaspring7",
-    "tsubasaspring8"
+    "tsubasaspring8",
+    "tsukasaspring7",
+    "tsukasaspring8",
+    "tsukasaspring9",
+    "tsuneyospring7",
+    "tsuneyospring8",
+    "yumispring9",
+    "yumispring10",
+    "ayanespring4",
+    "harukaspring5",
+    "harukaspring6",
+    "kirinspring3",
+    "kirinspring4",
+    "makotospring4"
   ],
-  "done_count": 1327,
-  "remaining_main": 38,
+  "done_count": 1340,
+  "remaining_main": 25,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "08de741"
+  "last_commit": "07da063"
 }
