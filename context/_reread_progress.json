@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 1339,
-  "cursor_label": "makotospring4",
+  "cursor_seq": 1352,
+  "cursor_label": "beachseven3",
   "done": [
     "amidate35",
     "amidorm20",
@@ -1342,12 +1342,25 @@
     "harukaspring6",
     "kirinspring3",
     "kirinspring4",
-    "makotospring4"
+    "makotospring4",
+    "makotospring5",
+    "mayaspring4",
+    "mayaspring5",
+    "nodokaspring1",
+    "nodokaspring2",
+    "nodokaspring3",
+    "utaspring9",
+    "yasuspring6",
+    "yasuspring7",
+    "yasuspring8",
+    "beachseven1",
+    "beachseven2",
+    "beachseven3"
   ],
-  "done_count": 1340,
-  "remaining_main": 25,
+  "done_count": 1353,
+  "remaining_main": 12,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "07da063"
+  "last_commit": "2bf2348"
 }
