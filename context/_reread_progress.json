@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 1521,
-  "cursor_label": "ramengen",
+  "cursor_seq": 1534,
+  "cursor_label": "sanasummer2bargen",
   "done": [
     "amidate35",
     "amidorm20",
@@ -1524,12 +1524,25 @@
     "otohaparkgen",
     "otohaspringparkgen",
     "otohasummer2streetsgen",
-    "ramengen"
+    "ramengen",
+    "rikadivegen",
+    "rikaspringdivegen",
+    "rikaspringmorninggen",
+    "rindorm6to9",
+    "rinmorninggen2",
+    "rinspringcafegen",
+    "rinspringnightgen",
+    "rinsummer2cafegen",
+    "rinsummer2nightgen",
+    "sanadormgen",
+    "sanainvitegen",
+    "sanaspringbargen",
+    "sanasummer2bargen"
   ],
-  "done_count": 1522,
+  "done_count": 1535,
   "remaining_main": 0,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "eb9dbba"
+  "last_commit": "cb3d614"
 }
