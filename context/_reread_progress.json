@@ -1,7 +1,7 @@
 {
   "mode": "逐行人工重校（从 872 起，每批 13 个事件）",
-  "cursor_seq": 1404,
-  "cursor_label": "futabamorninggen2",
+  "cursor_seq": 1417,
+  "cursor_label": "harukasummer2nightgen",
   "done": [
     "amidate35",
     "amidorm20",
@@ -1407,12 +1407,25 @@
     "dojogen2",
     "futabadorm6to9",
     "futabainvitegen",
-    "futabamorninggen2"
+    "futabamorninggen2",
+    "futabanoongen2",
+    "futabaspringlibrarygen",
+    "futabaspringnoongen",
+    "futabasummer2librarygen",
+    "futabasummer2noongen",
+    "harukacafegen",
+    "harukainvitegen",
+    "harukamorninggen2",
+    "harukanightgen2",
+    "harukaspringcafegen",
+    "harukaspringnightgen",
+    "harukasummer2cafegen",
+    "harukasummer2nightgen"
   ],
-  "done_count": 1405,
+  "done_count": 1418,
   "remaining_main": 0,
   "remaining_generic": 222,
   "remaining_extension": 56,
   "notes": "每读完一个事件追加 done 并前移 cursor_seq；发现同类别问题即全站扫描。",
-  "last_commit": "0f65095"
+  "last_commit": "0925c12"
 }
