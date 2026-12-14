@@ -39,7 +39,8 @@
  */
 const CACHE_IMG = 'lil-img-v1';   // 图片：版本锁死，永不 bump、永不失效
 const CACHE_EVT = 'lil-evt-v8';   // 事件译文 JSON：v9 兜底 bump 到 v7；日常失效仍靠 evtver 精准删条目
-const CACHE_DOC = 'lil-doc-v204';   // v112=撤销一批未上线的页面改动   // HTML 外壳等：网络优先(1.2s 超时回退缓存)。
+const CACHE_DOC = 'lil-doc-v205';   // v112=撤销一批未上线的页面改动   // HTML 外壳等：网络优先(1.2s 超时回退缓存)。
+                                  //       v205=全量校对标题翻译（39 条修正）
                                   //       v204=语言按钮固定「中文 / English / 对照」（英文模式也不翻译）
                                   //       v203=NIB 8 条补英文标题 + 0.61.1 Update Notes 去掉「Notes」
                                   //       v202=英文占位符去 Search + 语言按钮首帧同步（防止缓存里仍显示中文/对照）
