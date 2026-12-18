@@ -39,10 +39,11 @@
  */
 const CACHE_IMG = 'lil-img-v1';   // 图片：版本锁死，永不 bump、永不失效
 const CACHE_EVT = 'lil-evt-v8';   // 事件译文 JSON：v9 兜底 bump 到 v7；日常失效仍靠 evtver 精准删条目
-const CACHE_DOC = 'lil-doc-v209';   // v112=撤销一批未上线的页面改动   // HTML 外壳等：网络优先(1.2s 超时回退缓存)。
+const CACHE_DOC = 'lil-doc-v210';   // v112=撤销一批未上线的页面改动   // HTML 外壳等：网络优先(1.2s 超时回退缓存)。
                                   //       v207=tsuneyospring3 恢复创意标题
                                   //       v208=首屏瘦身（ORDER/VERSIONS 去重、短信骨架外置到 context/sms_skeletons.json）、补回正式版缺失的通用场景 76 条与短信条件选项修复、修复邻居预取失效、悬停预取、favicon 404
                                   //       v209=短信标题：中文模式只显示「短信N」（去掉 Message N）；英文 Message N；对照 短信N + 英文副行
+                                  //       v210=修复「刷新三下」：去掉 activate 里与激活流程死锁的 w.navigate（本地复现整页卡死），自动重载交给页面 controllerchange；页面补 visibilitychange/pageshow 查更新
                                   //       v206=短信标题统一编号式（短信N / Message N）+ Tribadism 改译磨豆腐
                                   //       v205=全量校对标题翻译（39 条修正）
                                   //       v204=语言按钮固定「中文 / English / 对照」（英文模式也不翻译）
@@ -220,16 +221,13 @@ self.addEventListener('activate', (e) => {
     const keys = await caches.keys();
     await Promise.all(keys.filter(k => !KEEP.has(k)).map(k => caches.delete(k)));
     await self.clients.claim();
-    /* 强制已打开的页面重载一次（2026-10-03）。
-       新版 guide.html 里的「controllerchange 自动重载」有鸡生蛋问题：
-       新版被旧 SW 挡着，那段代码根本没机会运行，用户只能自己硬刷新 ——
-       而普通用户不会开 DevTools。所以改由 SW 侧主动 navigate：
-       activate 时把所有受控窗口重新加载，页面立刻拿到新 HTML。
-       ⚠️ activate 每个 SW 版本只触发一次，不会造成重载循环。 */
-    try {
-      const wins = await self.clients.matchAll({ type: 'window' });
-      for (const w of wins) { try { await w.navigate(w.url); } catch (_) {} }
-    } catch (_) {}
+    /* ⚠️ v210（2026-12-18）：这里绝不能再 await w.navigate(w.url)。
+       在 activate 的 waitUntil 里 navigate 受控窗口，导航会和激活流程互相等待形成死锁：
+       本地用真实 guide.html + 模拟 GitHub Pages(max-age=600) 复现，导航请求已到服务器，
+       但新文档永远不提交，整页卡死、脚本无响应（Runtime.evaluate 永不返回），
+       用户只能反复手动刷新才可能挣脱 —— 这就是「每次要手动刷新三下才加载出新东西」的根因。
+       自动重载改由页面侧 controllerchange → location.reload() 完成（v111 起页面已有该监听）：
+       claim() 触发 controllerchange，页面自己重载一次，拿到本版新缓存里的新 HTML。 */
   })());
 });
 
