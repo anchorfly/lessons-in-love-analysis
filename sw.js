@@ -39,8 +39,9 @@
  */
 const CACHE_IMG = 'lil-img-v1';   // 图片：版本锁死，永不 bump、永不失效
 const CACHE_EVT = 'lil-evt-v8';   // 事件译文 JSON：v9 兜底 bump 到 v7；日常失效仍靠 evtver 精准删条目
-const CACHE_DOC = 'lil-doc-v207';   // v112=撤销一批未上线的页面改动   // HTML 外壳等：网络优先(1.2s 超时回退缓存)。
+const CACHE_DOC = 'lil-doc-v208';   // v112=撤销一批未上线的页面改动   // HTML 外壳等：网络优先(1.2s 超时回退缓存)。
                                   //       v207=tsuneyospring3 恢复创意标题
+                                  //       v208=首屏瘦身（ORDER/VERSIONS 去重、短信骨架外置到 context/sms_skeletons.json）、补回正式版缺失的通用场景 76 条与短信条件选项修复、修复邻居预取失效、悬停预取、favicon 404
                                   //       v206=短信标题统一编号式（短信N / Message N）+ Tribadism 改译磨豆腐
                                   //       v205=全量校对标题翻译（39 条修正）
                                   //       v204=语言按钮固定「中文 / English / 对照」（英文模式也不翻译）
@@ -183,7 +184,7 @@ const CACHE_DOC = 'lil-doc-v207';   // v112=撤销一批未上线的页面改动
                                   // 历史：v3=_syncEvtCache 缓存失效+undefined/滚动修复；
                                   //       v4=「错过时显示」红字中文三态切换（missTxt/missHtml/missOf + ZH_MISSED）
                                   //          + 正文过滤 rpy `label xxx:` 声明行（stripLeadingCode）。
-const PRECACHE_HTML = ['guide.html', 'guide_test.html'];   // guide_test 也要预缓存，否则它只能靠 netFirst 的 1.2s 超时，慢网下永远吐旧缓存
+const PRECACHE_HTML = ['guide.html', 'guide_test.html', 'context/sms_skeletons.json'];   // guide_test 也要预缓存，否则它只能靠 netFirst 的 1.2s 超时，慢网下永远吐旧缓存；v208 起连短信骨架一起预缓存
 const IMG_RE = /\.(?:webp|png|jpe?g|gif|avif|svg|bmp|ico|webm|mp4|mov)(?:[?#]|$)/i;
 const EVENT_RE = /\/context\/events\/[^?#]+\.json(?:[?#]|$)/i;
 const MANIFEST_RE = /\/context\/events\/evtver\.json(?:\?[^#]*)?$/i; // 版本清单：绕过 SW 缓存，页面用 no-store 直连最新
