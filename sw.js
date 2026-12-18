@@ -39,9 +39,10 @@
  */
 const CACHE_IMG = 'lil-img-v1';   // 图片：版本锁死，永不 bump、永不失效
 const CACHE_EVT = 'lil-evt-v8';   // 事件译文 JSON：v9 兜底 bump 到 v7；日常失效仍靠 evtver 精准删条目
-const CACHE_DOC = 'lil-doc-v208';   // v112=撤销一批未上线的页面改动   // HTML 外壳等：网络优先(1.2s 超时回退缓存)。
+const CACHE_DOC = 'lil-doc-v209';   // v112=撤销一批未上线的页面改动   // HTML 外壳等：网络优先(1.2s 超时回退缓存)。
                                   //       v207=tsuneyospring3 恢复创意标题
                                   //       v208=首屏瘦身（ORDER/VERSIONS 去重、短信骨架外置到 context/sms_skeletons.json）、补回正式版缺失的通用场景 76 条与短信条件选项修复、修复邻居预取失效、悬停预取、favicon 404
+                                  //       v209=短信标题：中文模式只显示「短信N」（去掉 Message N）；英文 Message N；对照 短信N + 英文副行
                                   //       v206=短信标题统一编号式（短信N / Message N）+ Tribadism 改译磨豆腐
                                   //       v205=全量校对标题翻译（39 条修正）
                                   //       v204=语言按钮固定「中文 / English / 对照」（英文模式也不翻译）
