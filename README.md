@@ -1,1 +1,1 @@
-# https://anchorfly.github.io/lessons-in-love-analysis/guide.html
+https://anchorfly.github.io/lessons-in-love-analysis/guide.html
