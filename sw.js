@@ -2,7 +2,7 @@
  * 目的：用 Cache Storage（容量远大于浏览器 HTTP 磁盘缓存、跨天持久）解决
  *   GitHub Pages 只给 10 分钟新鲜度 + 浏览器磁盘缓存装不下 4.76GB 图片
  *   导致的"每次打开都全量重下"问题。
- * v211 起，正式页与测试页的 HTML 和带标记的 JSON 先向服务器校验，失败时使用各自的离线副本。
+ * v212 起，普通打开直接使用缓存，后台条件校验。主动刷新优先取新内容，离线回退。
  * 图片保留永久缓存。无标记请求继续兼容旧页面。
  * 以下为历史策略：
  *   - 图片（版本锁定、不会变）：cache-first，一次缓存永久秒开。独立缓存 lil-img-vX，永不 bump。
@@ -41,7 +41,7 @@
  */
 const CACHE_IMG = 'lil-img-v1';   // 图片：版本锁死，永不 bump、永不失效
 const CACHE_EVT = 'lil-evt-v8';   // 事件译文 JSON：v9 兜底 bump 到 v7；日常失效仍靠 evtver 精准删条目
-const CACHE_DOC = 'lil-doc-v211';   // v211 正式页启用按需加载和刷新校验
+const CACHE_DOC = 'lil-doc-v212';   // v212 静默更新，手动刷新仍优先取新内容
                                   //       v207=tsuneyospring3 恢复创意标题
                                   //       v208=首屏瘦身（ORDER/VERSIONS 去重、短信骨架外置到 context/sms_skeletons.json）、补回正式版缺失的通用场景 76 条与短信条件选项修复、修复邻居预取失效、悬停预取、favicon 404
                                   //       v209=短信标题：中文模式只显示「短信N」（去掉 Message N）；英文 Message N；对照 短信N + 英文副行
@@ -188,9 +188,9 @@ const CACHE_DOC = 'lil-doc-v211';   // v211 正式页启用按需加载和刷新
                                   // 历史：v3=_syncEvtCache 缓存失效+undefined/滚动修复；
                                   //       v4=「错过时显示」红字中文三态切换（missTxt/missHtml/missOf + ZH_MISSED）
                                   //          + 正文过滤 rpy `label xxx:` 声明行（stripLeadingCode）。
-// 保留首次访问尚未被 SW 接管时的离线入口。之后测试页优先使用独立副本。
+// 两个 HTML 以各自的路径预缓存，供首次接管后直接使用。
 const PRECACHE_HTML = ['guide.html', 'guide_test.html', 'context/sms_skeletons.json'];
-// 测试页单独校验、单独保存离线副本。正式页继续使用原来的 DOC、EVT 键。
+// 两页使用相同 JSON 路径，测试版 JSON 单独保存，避免覆盖正式版。
 const CACHE_TEST = 'lil-test-v1';
 const GUIDE_PAGE = new URL('guide.html', self.registration.scope).pathname;
 const TEST_PAGE = new URL('guide_test.html', self.registration.scope).pathname;
@@ -217,25 +217,18 @@ self.addEventListener('install', (e) => {
         if (r && r.status === 200) await c.put(u, r.clone());
       } catch (_) {}
     }));
-    self.skipWaiting();
+    // 旧版页面在 controllerchange 时会强制重载。让旧标签页自然关闭后再接管。
   })());
 });
 
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     // 只清理本项目旧版本，避免测试页升级时清空同源其他项目的缓存。
-    // v8 起缓存名稳定、不再 bump；译文失效靠 guide.html 开机精准删条目，不在此清。
+    // 保留已读事件和图片，数据在后续访问时按条目校验。
     const KEEP = new Set([CACHE_IMG, CACHE_EVT, CACHE_DOC, CACHE_TEST]);
     const keys = await caches.keys();
     await Promise.all(keys.filter(k => /^lil-(?:doc|evt|nav|test)-v\d+$/.test(k) && !KEEP.has(k)).map(k => caches.delete(k)));
     await self.clients.claim();
-    /* ⚠️ v210（2026-12-18）：这里绝不能再 await w.navigate(w.url)。
-       在 activate 的 waitUntil 里 navigate 受控窗口，导航会和激活流程互相等待形成死锁：
-       本地用真实 guide.html + 模拟 GitHub Pages(max-age=600) 复现，导航请求已到服务器，
-       但新文档永远不提交，整页卡死、脚本无响应（Runtime.evaluate 永不返回），
-       用户只能反复手动刷新才可能挣脱 —— 这就是「每次要手动刷新三下才加载出新东西」的根因。
-       自动重载改由页面侧 controllerchange → location.reload() 完成（v111 起页面已有该监听）：
-       claim() 触发 controllerchange，页面自己重载一次，拿到本版新缓存里的新 HTML。 */
   })());
 });
 
@@ -260,44 +253,61 @@ self.addEventListener('fetch', (e) => {
 
   if (IMG_RE.test(url.pathname))   return e.respondWith(cacheFirstImg(req));   // 图片仓库已拆分：带旧 key 别名，避免重新下载
   if (EVENT_RE.test(url.pathname)) return e.respondWith(cacheFirst(req, CACHE_EVT));
-  // HTML 外壳 + sw.js + context/missed_zh.json 等：网络优先（1.2s 超时回退缓存）。
-  // 目的：普通用户「刷新一次」就能看到新内容，不需要任何开发者工具操作。
-  return e.respondWith(cacheFirstDoc(req, CACHE_DOC));   // 缓存优先（bump 即换新缓存=自动失效），彻底消除「永远慢一拍」
+  return e.respondWith(cacheFirstDoc(req, CACHE_DOC));
 });
 
-// 普通打开走条件请求。F5 用独立网络地址绕开旧边缘缓存，离线键始终只有一份。
-// 不用超时竞速返回旧页，否则在慢网上刷新仍会落后一版。
+// 同一份资源的后台检查合并。手动刷新可越过旧检查，慢响应不得覆盖新结果。
+const guideUpdates = new Map();
 async function loadGuide(req, url, isPage, isTest) {
-  const mainCache = EVENT_RE.test(url.pathname) ? CACHE_EVT : CACHE_DOC;
-  const cacheName = isTest ? CACHE_TEST : mainCache;
   const key = url.origin + url.pathname;
-  if (isPage && (req.cache === 'reload' || req.cache === 'no-cache')) {
-    url.searchParams.set('_refresh', Date.now());
-  }
-  let response;
+  const name = isPage ? CACHE_DOC : isTest ? CACHE_TEST : EVENT_RE.test(url.pathname) ? CACHE_EVT : CACHE_DOC;
+  const id = name + ':' + key;
+  const force = isPage
+    ? req.cache === 'reload' || req.cache === 'no-cache' || url.searchParams.has('_refresh')
+    : url.searchParams.get(isTest ? 'guide_test' : 'guide') !== '1';
+  let cache, hit;
   try {
-    // 临时刷新地址不进入 HTTP 缓存，只保留下面的固定离线键。
-    const fresh = isPage ? url.searchParams.has('_refresh') : url.searchParams.get(isTest ? 'guide_test' : 'guide') !== '1';
-    response = await fetch(url.href, {cache: fresh ? 'no-store' : 'no-cache', signal: req.signal});
-  } catch (_) {}
-  if (response && response.status === 200) {
-    const copy = response.clone();
-    const saved = caches.open(cacheName).then(c => c.put(key, copy)).catch(() => {});
-    return {response, saved};
+    cache = await caches.open(name);
+    hit = await cache.match(key);
+  } catch (_) {} // 存储被禁止时仍可联网阅读
+
+  const background = !!hit && !force;
+  if (background && guideUpdates.has(id)) {
+    return {response: hit, saved: guideUpdates.get(id)};
   }
-  // 保留真正的 404，防止已删除的事件重新出现。只有断网或服务器故障才兜底。
-  if (!response || response.status >= 500) {
-    try {
-      const cached = await caches.match(key, {cacheName});
-      if (cached) return {response: cached};
-      // 测试页首次接管前的离线副本位于主缓存。
-      if (isTest) {
-        const legacy = await caches.match(key, {cacheName: mainCache});
-        if (legacy) return {response: legacy};
-      }
-    } catch (_) {}
+
+  const headers = new Headers();
+  if (background) {
+    const tag = hit.headers.get('ETag');
+    const modified = hit.headers.get('Last-Modified');
+    if (tag) headers.set('If-None-Match', tag);
+    else if (modified) headers.set('If-Modified-Since', modified);
   }
-  return {response: response || new Response('', {status: 504})};
+  if (force && isPage) url.searchParams.set('_refresh', Date.now());
+
+  // 后台任务不绑定页面请求的 signal，切页后仍由 fetch 事件的 waitUntil 保活。
+  const network = fetch(url.href, {
+    headers, cache: 'no-store',
+    ...(background ? {priority: 'low'} : {signal: req.signal})
+  }).catch(() => null);
+  const saved = network.then(res => {
+    if (!cache || !res || guideUpdates.get(id) !== saved) return;
+    if (res.status === 404 || res.status === 410) return cache.delete(key);
+    // 304 不读正文、不重写缓存。断网、服务端异常或返回错误页时保留可用副本。
+    if (res.status !== 200 || res.headers.get('Content-Length') === '0') return;
+    const type = res.headers.get('Content-Type') || '';
+    if (isPage ? !type.includes('text/html') : !type.includes('application/json')) return;
+    return cache.put(key, background ? res : res.clone());
+  }).catch(() => {}).finally(() => {
+    if (guideUpdates.get(id) === saved) guideUpdates.delete(id);
+  });
+  guideUpdates.set(id, saved);
+  if (background) return {response: hit, saved};
+
+  // 冷启动与手动刷新需要等待网络。仅断网或服务端异常才回退。
+  let response = await network;
+  if (hit && (!response || response.status >= 500)) response = hit;
+  return {response: response || new Response('', {status: 504}), saved};
 }
 
 /* 判断响应是否真的是媒体：没有 content-type、或既不是 image/* 也不是 video/* 一律视为坏响应。
@@ -365,14 +375,7 @@ async function cacheFirstImg(req) {
   }
 }
 
-/* HTML 外壳：缓存优先（2026-10-03 改）。
-   为什么不用 netFirst：实测证据 —— 网络慢时 netFirst 的 4s 超时会**先返回旧缓存**，
-   而网络在后台完成后才更新缓存 ⇒ **每次打开都比线上慢一个版本**。
-   用户反复报「推了但线上没变」就是这个原因（实测缓存里已是新文件、页面却是旧的）。
-
-   为什么缓存优先是安全的：本项目铁律「改 HTML 必须 bump CACHE_DOC」——
-   bump 会新建一张缓存、install 阶段预缓存新 HTML ⇒ 新版必命中、旧版自然作废。
-   于是既没有「慢一拍」，也依旧「刷新一次就是新内容」。 */
+// 仅用于未带页面标记的旧资源请求。
 async function cacheFirstDoc(req, name) {
   const c = await caches.open(name);
   const hit = await c.match(req);
@@ -411,35 +414,4 @@ async function cacheFirst(req, name, isImg) {
   } catch (e) {
     return fetch(req);           // 缓存层出问题：直接回源，绝不返回空响应
   }
-}
-
-async function swr(req, name) {
-  const c = await caches.open(name);
-  const hit = await c.match(req);
-  const net = fetch(req).then(res => {
-    if (res && res.status === 200) c.put(req, res.clone());
-    return res;
-  }).catch(() => hit);
-  return hit || net;
-}
-
-/* 网络优先 + 超时回退缓存（v25）：
-   先发网络请求，timeout 毫秒内回来就用网络的（= 最新内容），并顺手更新缓存；
-   超时/失败则用缓存（离线可用）；既没网络又没缓存才 504。
-   ⚠️ 这是「改完刷新一次就生效」的关键：旧版 swr 会先吐旧缓存，导致必须刷新两次。 */
-async function netFirst(req, name, timeout) {
-  const c = await caches.open(name);
-  const net = fetch(req).then(res => {
-    if (res && res.status === 200) c.put(req, res.clone());
-    return res;
-  }).catch(() => null);
-  const hit = await c.match(req);
-  const win = await Promise.race([
-    net,
-    new Promise(r => setTimeout(() => r(null), timeout || 1200))
-  ]);
-  if (win) { if (win.status === 200 || !hit) return win; }   // 网络成功（或没缓存可用）→ 用网络
-  if (hit) return hit;                                        // 网络慢/非 200 → 回退缓存
-  const late = await net;                                     // 没缓存：继续等网络
-  return late || new Response('', { status: 504 });
 }
