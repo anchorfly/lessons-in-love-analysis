@@ -41,7 +41,7 @@
  */
 const CACHE_IMG = 'lil-img-v1';   // 图片：版本锁死，永不 bump、永不失效
 const CACHE_EVT = 'lil-evt-v8';   // 事件译文 JSON：v9 兜底 bump 到 v7；日常失效仍靠 evtver 精准删条目
-const CACHE_DOC = 'lil-doc-v213';   // 普通打开和 F5 均静默更新
+const CACHE_DOC = 'lil-doc-v214';   // 首页图标就绪后，空闲时逐批缓存正文
                                   //       v207=tsuneyospring3 恢复创意标题
                                   //       v208=首屏瘦身（ORDER/VERSIONS 去重、短信骨架外置到 context/sms_skeletons.json）、补回正式版缺失的通用场景 76 条与短信条件选项修复、修复邻居预取失效、悬停预取、favicon 404
                                   //       v209=短信标题：中文模式只显示「短信N」（去掉 Message N）；英文 Message N；对照 短信N + 英文副行
@@ -241,6 +241,13 @@ self.addEventListener('fetch', (e) => {
   const isPage = url.pathname === GUIDE_PAGE || url.pathname === TEST_PAGE;
   const isData = url.pathname.startsWith(GUIDE_CONTEXT) && url.pathname.endsWith('.json');
   const isTest = url.pathname === TEST_PAGE || (isData && url.searchParams.has('guide_test'));
+  if (isPage || isData || IMG_RE.test(url.pathname)) {
+    // 包括另一个标签页的首页和媒体请求，统一让前台先用连接。
+    quietUntil = Date.now() + (isPage ? 2000 : 1000);
+    if (isPage || IMG_RE.test(url.pathname)) {
+      for (const controller of warming.values()) controller.abort();
+    }
+  }
   if (isPage || (isData && (isTest || url.searchParams.has('guide')))) {
     const result = loadGuide(req, url, isPage, isTest);
     e.respondWith(result.then(r => r.response));
@@ -248,7 +255,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // 版本清单绕过 SW：不进任何缓存，由页面用 no-store 直连拿最新（保证开机比对永远新鲜）
+  // 兼容旧版页面的版本清单请求。
   if (MANIFEST_RE.test(url.pathname)) return;
 
   if (IMG_RE.test(url.pathname))   return e.respondWith(cacheFirstImg(req));   // 图片仓库已拆分：带旧 key 别名，避免重新下载
@@ -262,6 +269,8 @@ async function loadGuide(req, url, isPage, isTest) {
   const key = url.origin + url.pathname;
   const name = isPage ? CACHE_DOC : isTest ? CACHE_TEST : EVENT_RE.test(url.pathname) ? CACHE_EVT : CACHE_DOC;
   const id = name + ':' + key;
+  // 用户现在就要看：中止同一条低优先级预缓存，立即按正常阅读路径处理。
+  warming.get(id)?.abort();
   let cache, hit;
   try {
     cache = await caches.open(name);
@@ -303,6 +312,132 @@ async function loadGuide(req, url, isPage, isTest) {
   const response = await network;
   return {response: response || new Response('', {status: 504}), saved};
 }
+
+// 正文只存一份，版本号放在 Cache Storage 的请求头中，不传给服务器。
+// cache.keys() 即可筛出缺失或修改的条目，不必每次读取整库正文。
+let quietUntil = 0;
+const warming = new Map();
+const loadingHomes = new Set();
+const plans = new Map();
+const versionHeader = 'X-Lil-Event-Version';
+let batchBusy = false;
+
+async function planEvents(name, labels) {
+  const base = new URL('context/events/', self.registration.scope);
+  const manifest = await fetch(new URL('evtver.json', base), {
+    cache: 'no-store', priority: 'low', signal: AbortSignal.timeout(15000)
+  });
+  if (!manifest.ok) throw new Error('Event manifest unavailable');
+  const versions = await manifest.json();
+  const cache = await caches.open(name);
+  const known = new Map((await cache.keys()).map(r => [r.url, r.headers.get(versionHeader)]));
+  const queue = [];
+  for (const label of new Set(labels)) {
+    if (!/^[a-zA-Z0-9_-]+$/.test(label)) continue;
+    const version = versions[label];
+    if (!/^[a-f0-9]{12}$/.test(version)) continue;
+    const key = new URL(label + '.json', base).href;
+    if (known.get(key) !== version) queue.push({label, key, version});
+  }
+  return {cache, queue, index: 0};
+}
+
+// 与现有 evtver 清单的规范化 JSON 一致。旧缓存没有版本标记时先就地核对，
+// 内容一致直接复用。新下载也验证后才覆盖，避免错误页或旧 CDN 响应污染缓存。
+async function matchesVersion(res, item) {
+  try {
+    const data = await res.clone().json();
+    if (data.label !== item.label || !Array.isArray(data.lines)) return false;
+    const text = JSON.stringify(data, (_, value) => {
+      if (!value || typeof value !== 'object' || Array.isArray(value)) return value;
+      const obj = {};
+      for (const key of Object.keys(value).sort()) obj[key] = value[key];
+      return obj;
+    });
+    const digest = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(text));
+    const tag = Array.from(new Uint8Array(digest, 0, 6), b => b.toString(16).padStart(2, '0')).join('');
+    return tag === item.version;
+  } catch (_) { return false; }
+}
+
+async function warmEvent(name, plan, item) {
+  const id = name + ':' + item.key;
+  const controller = new AbortController();
+  const {signal} = controller;
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  warming.set(id, controller);
+  try {
+    if (guideUpdates.has(id)) return 'later';
+    let res = await plan.cache.match(item.key);
+    if (!res || !await matchesVersion(res, item)) {
+      if (signal.aborted || Date.now() < quietUntil) return 'later';
+      res = await fetch(item.key + '?v=' + item.version, {cache:'no-store', priority:'low', signal});
+      if (res.status === 429 || res.status >= 500) quietUntil = Date.now() + 15000;
+      if (!res.ok || !await matchesVersion(res, item)) return 'retry';
+    }
+    if (signal.aborted || guideUpdates.has(id)) return 'later';
+    const key = new Request(item.key, {headers:{[versionHeader]:item.version}});
+    await plan.cache.put(key, res);
+    return 'ok';
+  } catch (err) {
+    if (err.name === 'QuotaExceededError') return 'stop';
+    return signal.aborted && Date.now() < quietUntil ? 'later' : 'retry';
+  } finally {
+    clearTimeout(timeout);
+    warming.delete(id);
+  }
+}
+
+// 每次空闲信号最多两项，避免长任务。切到后台或离开页面后不再启动下一批。
+// 多标签页共用同一队列；SW 被浏览器回收后按实际缓存重建，下载可续传。
+async function warmBatch(name, labels) {
+  if (batchBusy || Date.now() < quietUntil) return labels ? 'restart' : 'pause';
+  batchBusy = true;
+  try {
+    // 同源其他标签页也须让首页图标先完成。清除已关闭标签页留下的等待标记。
+    if (loadingHomes.size) {
+      const live = new Set((await self.clients.matchAll({type:'window'})).map(c => c.id));
+      for (const id of loadingHomes) if (!live.has(id)) loadingHomes.delete(id);
+      if (loadingHomes.size) return labels ? 'restart' : 'pause';
+    }
+    if (labels) plans.set(name, await planEvents(name, labels));
+    const plan = plans.get(name);
+    if (!plan) return 'restart';
+    if (loadingHomes.size || Date.now() < quietUntil) return 'pause';
+    const batch = plan.queue.slice(plan.index, plan.index + 2);
+    plan.index += batch.length;
+    const results = await Promise.all(batch.map(item => warmEvent(name, plan, item)));
+    for (let i = 0; i < results.length; i++) {
+      const item = batch[i];
+      if (results[i] === 'later') plan.queue.push(item);
+      if (results[i] === 'retry' && !item.retried) plan.queue.push({...item, retried:true});
+    }
+    if (results.includes('stop') || plan.index >= plan.queue.length) {
+      plans.delete(name);
+      return 'done';
+    }
+    return 'next';
+  } finally { batchBusy = false; }
+}
+
+self.addEventListener('message', e => {
+  if (!e.source?.url) return;
+  const page = new URL(e.source.url);
+  if (page.origin !== self.location.origin || ![GUIDE_PAGE, TEST_PAGE].includes(page.pathname)) return;
+  if (e.data?.type === 'home-icons') {
+    if (e.data.ready) loadingHomes.delete(e.source.id);
+    else {
+      loadingHomes.add(e.source.id);
+      quietUntil = Date.now() + 1000;
+      for (const controller of warming.values()) controller.abort();
+    }
+    return;
+  }
+  if (e.data?.type !== 'warm-events' || !e.ports[0]) return;
+  const name = page.pathname === GUIDE_PAGE ? CACHE_EVT : CACHE_TEST;
+  e.waitUntil(warmBatch(name, e.data.labels).catch(() => 'error')
+    .then(status => e.ports[0].postMessage(status)));
+});
 
 /* 判断响应是否真的是媒体：没有 content-type、或既不是 image/* 也不是 video/* 一律视为坏响应。
    （video/* 是 2026-09-28 补的：扩展包里的 webm 动画要走同一条缓存链路，否则每次都被当坏图回源。）

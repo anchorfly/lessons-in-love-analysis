@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#16181d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316181d'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='700' font-family='Arial,Helvetica,sans-serif' text-anchor='middle' fill='%235b8def'%3EL%3C/text%3E%3C/svg%3E">
-<meta name="docver" content="lil-test-213">
+<meta name="docver" content="lil-test-214">
 <title>LIL 事件导航</title>
 <style>
   :root{ --bg:#16181d; --panel:#1d2027; --panel2:#23262f; --text:#e6e6e6; --muted:#9aa0aa; --accent:#5b8def; --warn:#e06464; --line:#2c303a; background:var(--bg); color:var(--text); color-scheme:dark;
@@ -481,16 +481,17 @@ function goHome(){
     h += '</div>';
   }
   showView(h);
+  waitForHomeIcons();
 }
 function catCard(c){
-  let img = c.icon ? '<img class="cicon" src="'+esc(_imgv(c.icon))+'" alt="">' : '';
+  let img = c.icon ? '<img class="cicon" fetchpriority="high" src="'+esc(_imgv(c.icon))+'" alt="">' : '';
   return '<div class="card" onclick="openCat('+DATA.indexOf(c)+')">'
     + img + '<div class="name" data-cat="'+escA(c.name)+'">'+esc(catName(c.name))+'</div></div>';
 }
 /* 人物卡：只显示头像，不显示名字（用户要求首页 35 个人物去掉名字）。
    alt 仍带名字，仅供无障碍与图片加载失败时提示，不占版面。 */
 function charCard(c){
-  const img = c.icon ? '<img class="cicon" src="'+esc(_imgv(c.icon))+'" alt="'+esc(c.name)+'">' : '';
+  const img = c.icon ? '<img class="cicon" fetchpriority="high" src="'+esc(_imgv(c.icon))+'" alt="'+esc(c.name)+'">' : '';
   return '<div class="card" onclick="openCat('+DATA.indexOf(c)+')">' + img + '</div>';
 }
 // DATA 不变，分类列表和搜索共用同一份分组。
@@ -1011,6 +1012,31 @@ zoomEl.addEventListener('input', () => applyZoom(parseFloat(zoomEl.value)));
   applyZoom(v);
 })();
 
+// 首页优先。每次回首页都等当前这一批图标加载、解码完毕，旧批次不能提前放行。
+const pageLoaded = new Promise(resolve => window.addEventListener('load', resolve, {once:true}));
+let iconsReady = false, homeReady;
+function signalHome(ready){
+  navigator.serviceWorker?.controller?.postMessage({type:'home-icons', ready});
+}
+function waitForHomeIcons(){
+  signalHome(false);
+  iconsReady = false;
+  const icons = Array.from(main.querySelectorAll('img.cicon'));
+  const ready = icons.map(async img => {
+    if(!img.complete) await new Promise(resolve => {
+      img.addEventListener('load', resolve, {once:true});
+      img.addEventListener('error', resolve, {once:true});
+    });
+    if(img.naturalWidth && img.decode) await img.decode();
+  });
+  // 单个失效的图片不会阻塞其他资源。
+  const batch = homeReady = Promise.allSettled([pageLoaded, ...ready]);
+  batch.then(() => {
+    if(batch !== homeReady) return;
+    iconsReady = true;
+    signalHome(true);
+  });
+}
 goHome();
 // 键盘与点击使用相同的组内目标，避免在离开短信或扩展包后继续沿旧列表翻页。
 (function(){
@@ -1126,7 +1152,7 @@ var ZH_TITLES_BUILTIN = {"alexisevent":"Alexis 情感失语症","amibjrepx":"口
 var ZH_TITLE = Object.assign({}, ZH_TITLES_BUILTIN);   // 初始即带全量中文标题
 var ZH_TITLE_HDR = "2026-09-16 17:04";   // 内嵌时间，便于排查
 var ZH_MISSED = {};    // label -> 「错过时显示」标题中文（missed_zh.json；无译文则回退英文）
-readGuideJson('context/missed_zh.json').then(data => {
+homeReady.then(() => readGuideJson('context/missed_zh.json', 'low')).then(data => {
   ZH_MISSED = data || {};
   if(!refreshTitleSearch()) refreshMissedTitles();
 }).catch(() => {});
@@ -1393,7 +1419,7 @@ function fetchEvent(label, preload = false){
 }
 
 function canPrefetch(){
-  return !document.hidden && navigator.onLine && !navigator.connection?.saveData
+  return iconsReady && !document.hidden && navigator.onLine && !navigator.connection?.saveData
     && !/2g/.test(navigator.connection?.effectiveType || '') && pendingEvents.size < 3;
 }
 // 仅预取当前导航栏实际指向的事件或短信。换页后不再启动旧任务。
@@ -1611,7 +1637,62 @@ if ('serviceWorker' in navigator) {
   }
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) _swCheckUpdate(); });
   window.addEventListener('pageshow', function(ev){ if (ev.persisted) _swCheckUpdate(); });
-  navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).catch(function(){});
+  // 首次安装也会拉取离线外壳，等首页加载完再注册。
+  homeReady.then(() => navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}))
+    .then(() => navigator.serviceWorker.ready).then(startEventWarmup).catch(() => {});
+}
+
+// 页面只负责空闲调度，正文由 SW 直接写入 Cache Storage，不进入 recentEvents。
+function startEventWarmup(){
+  let first = true, timer = 0, active = false, finished = false, failures = 0;
+  let quietAfter = performance.now() + 1200;
+  const activity = () => { quietAfter = performance.now() + 1200; };
+  for(const type of ['pointerdown','keydown','scroll']){
+    window.addEventListener(type, activity, {passive:true});
+  }
+  function schedule(delay = 100){
+    if(active || finished || document.hidden || !navigator.onLine) return;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if(window.requestIdleCallback) requestIdleCallback(pump);
+      else pump();
+    }, delay);
+  }
+  function pump(){
+    if(active || finished || document.hidden || !navigator.onLine) return;
+    const sw = navigator.serviceWorker.controller;
+    if(!sw || !canPrefetch() || pendingEvents.size || performance.now() < quietAfter){
+      schedule(750);
+      return;
+    }
+    const message = {type:'warm-events'};
+    if(first){
+      const labels = new Set();
+      for(const c of DATA){
+        for(const item of c.items) if(item.hasContent) labels.add(item.label);
+        for(const sms of c.sms || []) labels.add(sms.label);
+      }
+      message.labels = [...labels];
+    }
+    active = true;
+    const channel = new MessageChannel();
+    const timeout = setTimeout(() => complete('restart'), 45000);
+    function complete(status){
+      clearTimeout(timeout);
+      channel.port1.close();
+      active = false;
+      failures = status === 'error' ? failures + 1 : 0;
+      first = status === 'restart' || status === 'error';
+      finished = status === 'done' || failures >= 3;
+      if(!finished) schedule(failures ? 15000 : status === 'next' ? 60 : 1500);
+    }
+    channel.port1.onmessage = e => complete(e.data);
+    try { sw.postMessage(message, [channel.port2]); } catch(_) { complete('error'); }
+  }
+  window.addEventListener('online', () => schedule());
+  window.addEventListener('pageshow', () => schedule());
+  document.addEventListener('visibilitychange', () => schedule());
+  schedule(1300);
 }
 </script>
 
