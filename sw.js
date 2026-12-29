@@ -2,7 +2,9 @@
  * 目的：用 Cache Storage（容量远大于浏览器 HTTP 磁盘缓存、跨天持久）解决
  *   GitHub Pages 只给 10 分钟新鲜度 + 浏览器磁盘缓存装不下 4.76GB 图片
  *   导致的"每次打开都全量重下"问题。
- * 策略（图片 / 译文 JSON / HTML 三张独立缓存，互不牵连）：
+ * v211 起，正式页与测试页的 HTML 和带标记的 JSON 先向服务器校验，失败时使用各自的离线副本。
+ * 图片保留永久缓存。无标记请求继续兼容旧页面。
+ * 以下为历史策略：
  *   - 图片（版本锁定、不会变）：cache-first，一次缓存永久秒开。独立缓存 lil-img-vX，永不 bump。
  *   - 事件 JSON（译文会更新）：cache-first，命中即秒读、无后台重取噪点。
  *       独立缓存 lil-evt-vX，名字稳定、不再靠 bump。译文刷新由 guide.html 开机拉
@@ -39,7 +41,7 @@
  */
 const CACHE_IMG = 'lil-img-v1';   // 图片：版本锁死，永不 bump、永不失效
 const CACHE_EVT = 'lil-evt-v8';   // 事件译文 JSON：v9 兜底 bump 到 v7；日常失效仍靠 evtver 精准删条目
-const CACHE_DOC = 'lil-doc-v210';   // v112=撤销一批未上线的页面改动   // HTML 外壳等：网络优先(1.2s 超时回退缓存)。
+const CACHE_DOC = 'lil-doc-v211';   // v211 正式页启用按需加载和刷新校验
                                   //       v207=tsuneyospring3 恢复创意标题
                                   //       v208=首屏瘦身（ORDER/VERSIONS 去重、短信骨架外置到 context/sms_skeletons.json）、补回正式版缺失的通用场景 76 条与短信条件选项修复、修复邻居预取失效、悬停预取、favicon 404
                                   //       v209=短信标题：中文模式只显示「短信N」（去掉 Message N）；英文 Message N；对照 短信N + 英文副行
@@ -190,8 +192,9 @@ const CACHE_DOC = 'lil-doc-v210';   // v112=撤销一批未上线的页面改动
 const PRECACHE_HTML = ['guide.html', 'guide_test.html', 'context/sms_skeletons.json'];
 // 测试页单独校验、单独保存离线副本。正式页继续使用原来的 DOC、EVT 键。
 const CACHE_TEST = 'lil-test-v1';
+const GUIDE_PAGE = new URL('guide.html', self.registration.scope).pathname;
 const TEST_PAGE = new URL('guide_test.html', self.registration.scope).pathname;
-const TEST_CONTEXT = new URL('context/', self.registration.scope).pathname;
+const GUIDE_CONTEXT = new URL('context/', self.registration.scope).pathname;
 const IMG_RE = /\.(?:webp|png|jpe?g|gif|avif|svg|bmp|ico|webm|mp4|mov)(?:[?#]|$)/i;
 const EVENT_RE = /\/context\/events\/[^?#]+\.json(?:[?#]|$)/i;
 const MANIFEST_RE = /\/context\/events\/evtver\.json(?:\?[^#]*)?$/i; // 版本清单：绕过 SW 缓存，页面用 no-store 直连最新
@@ -242,11 +245,11 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // 仅处理同源（google 统计等跨域跳过）
 
-  const testPage = url.pathname === TEST_PAGE;
-  const testData = url.pathname.startsWith(TEST_CONTEXT) && url.pathname.endsWith('.json')
-    && url.searchParams.has('guide_test');
-  if (testPage || testData) {
-    const result = loadTest(req, url, testPage);
+  const isPage = url.pathname === GUIDE_PAGE || url.pathname === TEST_PAGE;
+  const isData = url.pathname.startsWith(GUIDE_CONTEXT) && url.pathname.endsWith('.json');
+  const isTest = url.pathname === TEST_PAGE || (isData && url.searchParams.has('guide_test'));
+  if (isPage || (isData && (isTest || url.searchParams.has('guide')))) {
+    const result = loadGuide(req, url, isPage, isTest);
     e.respondWith(result.then(r => r.response));
     e.waitUntil(result.then(r => r.saved));
     return;
@@ -264,7 +267,9 @@ self.addEventListener('fetch', (e) => {
 
 // 普通打开走条件请求。F5 用独立网络地址绕开旧边缘缓存，离线键始终只有一份。
 // 不用超时竞速返回旧页，否则在慢网上刷新仍会落后一版。
-async function loadTest(req, url, isPage) {
+async function loadGuide(req, url, isPage, isTest) {
+  const mainCache = EVENT_RE.test(url.pathname) ? CACHE_EVT : CACHE_DOC;
+  const cacheName = isTest ? CACHE_TEST : mainCache;
   const key = url.origin + url.pathname;
   if (isPage && (req.cache === 'reload' || req.cache === 'no-cache')) {
     url.searchParams.set('_refresh', Date.now());
@@ -272,22 +277,24 @@ async function loadTest(req, url, isPage) {
   let response;
   try {
     // 临时刷新地址不进入 HTTP 缓存，只保留下面的固定离线键。
-    const fresh = isPage ? url.searchParams.has('_refresh') : url.searchParams.get('guide_test') !== '1';
+    const fresh = isPage ? url.searchParams.has('_refresh') : url.searchParams.get(isTest ? 'guide_test' : 'guide') !== '1';
     response = await fetch(url.href, {cache: fresh ? 'no-store' : 'no-cache', signal: req.signal});
   } catch (_) {}
   if (response && response.status === 200) {
     const copy = response.clone();
-    const saved = caches.open(CACHE_TEST).then(c => c.put(key, copy)).catch(() => {});
+    const saved = caches.open(cacheName).then(c => c.put(key, copy)).catch(() => {});
     return {response, saved};
   }
   // 保留真正的 404，防止已删除的事件重新出现。只有断网或服务器故障才兜底。
   if (!response || response.status >= 500) {
     try {
-      const cached = await caches.match(key, {cacheName: CACHE_TEST});
+      const cached = await caches.match(key, {cacheName});
       if (cached) return {response: cached};
-      // 兼容首次升级前已经保存的离线内容。
-      const legacy = await caches.match(key, {cacheName: EVENT_RE.test(key) ? CACHE_EVT : CACHE_DOC});
-      if (legacy) return {response: legacy};
+      // 测试页首次接管前的离线副本位于主缓存。
+      if (isTest) {
+        const legacy = await caches.match(key, {cacheName: mainCache});
+        if (legacy) return {response: legacy};
+      }
     } catch (_) {}
   }
   return {response: response || new Response('', {status: 504})};
