@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#16181d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316181d'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='700' font-family='Arial,Helvetica,sans-serif' text-anchor='middle' fill='%235b8def'%3EL%3C/text%3E%3C/svg%3E">
-<meta name="docver" content="lil-test-212">
+<meta name="docver" content="lil-test-213">
 <title>LIL 事件导航</title>
 <style>
   :root{ --bg:#16181d; --panel:#1d2027; --panel2:#23262f; --text:#e6e6e6; --muted:#9aa0aa; --accent:#5b8def; --warn:#e06464; --line:#2c303a; background:var(--bg); color:var(--text); color-scheme:dark;
@@ -1048,11 +1048,9 @@ goHome();
 /* ===== 三语框架 ===== */
 const EVENTS_BASE = "context/events";
 /* LANG 已在页面主脚本开头初始化（UI 文案首帧就要按语言渲染） */
-// F5 对本次使用的 JSON 也绕过边缘旧副本。SW 将不同请求地址归一到固定离线键。
-const guideRequest = performance.getEntriesByType('navigation')[0]?.type === 'reload' ? Date.now() : 1;
+// 固定参数区分正式页和测试页，打开和刷新共用同一缓存。
 async function readGuideJson(path, priority = 'auto'){
-  const cache = guideRequest === 1 ? 'no-cache' : 'no-store';
-  const response = await fetch(path + '?guide_test=' + guideRequest, {cache, priority});
+  const response = await fetch(path + '?guide_test=1', {cache:'no-cache', priority});
   if(!response.ok) throw Object.assign(new Error('HTTP ' + response.status), {status:response.status});
   return response.json();
 }

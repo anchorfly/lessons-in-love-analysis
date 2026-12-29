@@ -2,7 +2,7 @@
  * 目的：用 Cache Storage（容量远大于浏览器 HTTP 磁盘缓存、跨天持久）解决
  *   GitHub Pages 只给 10 分钟新鲜度 + 浏览器磁盘缓存装不下 4.76GB 图片
  *   导致的"每次打开都全量重下"问题。
- * v212 起，普通打开直接使用缓存，后台条件校验。主动刷新优先取新内容，离线回退。
+ * v213 起，打开和刷新都优先使用缓存，后台条件校验，更新在下次访问时生效。
  * 图片保留永久缓存。无标记请求继续兼容旧页面。
  * 以下为历史策略：
  *   - 图片（版本锁定、不会变）：cache-first，一次缓存永久秒开。独立缓存 lil-img-vX，永不 bump。
@@ -41,7 +41,7 @@
  */
 const CACHE_IMG = 'lil-img-v1';   // 图片：版本锁死，永不 bump、永不失效
 const CACHE_EVT = 'lil-evt-v8';   // 事件译文 JSON：v9 兜底 bump 到 v7；日常失效仍靠 evtver 精准删条目
-const CACHE_DOC = 'lil-doc-v212';   // v212 静默更新，手动刷新仍优先取新内容
+const CACHE_DOC = 'lil-doc-v213';   // 普通打开和 F5 均静默更新
                                   //       v207=tsuneyospring3 恢复创意标题
                                   //       v208=首屏瘦身（ORDER/VERSIONS 去重、短信骨架外置到 context/sms_skeletons.json）、补回正式版缺失的通用场景 76 条与短信条件选项修复、修复邻居预取失效、悬停预取、favicon 404
                                   //       v209=短信标题：中文模式只显示「短信N」（去掉 Message N）；英文 Message N；对照 短信N + 英文副行
@@ -256,39 +256,34 @@ self.addEventListener('fetch', (e) => {
   return e.respondWith(cacheFirstDoc(req, CACHE_DOC));
 });
 
-// 同一份资源的后台检查合并。手动刷新可越过旧检查，慢响应不得覆盖新结果。
+// 同一份资源的后台检查合并，连续刷新时复用进行中的检查。
 const guideUpdates = new Map();
 async function loadGuide(req, url, isPage, isTest) {
   const key = url.origin + url.pathname;
   const name = isPage ? CACHE_DOC : isTest ? CACHE_TEST : EVENT_RE.test(url.pathname) ? CACHE_EVT : CACHE_DOC;
   const id = name + ':' + key;
-  const force = isPage
-    ? req.cache === 'reload' || req.cache === 'no-cache' || url.searchParams.has('_refresh')
-    : url.searchParams.get(isTest ? 'guide_test' : 'guide') !== '1';
   let cache, hit;
   try {
     cache = await caches.open(name);
     hit = await cache.match(key);
   } catch (_) {} // 存储被禁止时仍可联网阅读
 
-  const background = !!hit && !force;
-  if (background && guideUpdates.has(id)) {
+  if (hit && guideUpdates.has(id)) {
     return {response: hit, saved: guideUpdates.get(id)};
   }
 
   const headers = new Headers();
-  if (background) {
+  if (hit) {
     const tag = hit.headers.get('ETag');
     const modified = hit.headers.get('Last-Modified');
     if (tag) headers.set('If-None-Match', tag);
     else if (modified) headers.set('If-Modified-Since', modified);
   }
-  if (force && isPage) url.searchParams.set('_refresh', Date.now());
 
   // 后台任务不绑定页面请求的 signal，切页后仍由 fetch 事件的 waitUntil 保活。
   const network = fetch(url.href, {
     headers, cache: 'no-store',
-    ...(background ? {priority: 'low'} : {signal: req.signal})
+    ...(hit ? {priority: 'low'} : {signal: req.signal})
   }).catch(() => null);
   const saved = network.then(res => {
     if (!cache || !res || guideUpdates.get(id) !== saved) return;
@@ -297,16 +292,15 @@ async function loadGuide(req, url, isPage, isTest) {
     if (res.status !== 200 || res.headers.get('Content-Length') === '0') return;
     const type = res.headers.get('Content-Type') || '';
     if (isPage ? !type.includes('text/html') : !type.includes('application/json')) return;
-    return cache.put(key, background ? res : res.clone());
+    return cache.put(key, hit ? res : res.clone());
   }).catch(() => {}).finally(() => {
     if (guideUpdates.get(id) === saved) guideUpdates.delete(id);
   });
   guideUpdates.set(id, saved);
-  if (background) return {response: hit, saved};
+  if (hit) return {response: hit, saved};
 
-  // 冷启动与手动刷新需要等待网络。仅断网或服务端异常才回退。
-  let response = await network;
-  if (hit && (!response || response.status >= 500)) response = hit;
+  // 仅首次访问或缓存缺失时等待网络。
+  const response = await network;
   return {response: response || new Response('', {status: 504}), saved};
 }
 
