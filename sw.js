@@ -186,7 +186,12 @@ const CACHE_DOC = 'lil-doc-v210';   // v112=撤销一批未上线的页面改动
                                   // 历史：v3=_syncEvtCache 缓存失效+undefined/滚动修复；
                                   //       v4=「错过时显示」红字中文三态切换（missTxt/missHtml/missOf + ZH_MISSED）
                                   //          + 正文过滤 rpy `label xxx:` 声明行（stripLeadingCode）。
-const PRECACHE_HTML = ['guide.html', 'guide_test.html', 'context/sms_skeletons.json'];   // guide_test 也要预缓存，否则它只能靠 netFirst 的 1.2s 超时，慢网下永远吐旧缓存；v208 起连短信骨架一起预缓存
+// 保留首次访问尚未被 SW 接管时的离线入口。之后测试页优先使用独立副本。
+const PRECACHE_HTML = ['guide.html', 'guide_test.html', 'context/sms_skeletons.json'];
+// 测试页单独校验、单独保存离线副本。正式页继续使用原来的 DOC、EVT 键。
+const CACHE_TEST = 'lil-test-v1';
+const TEST_PAGE = new URL('guide_test.html', self.registration.scope).pathname;
+const TEST_CONTEXT = new URL('context/', self.registration.scope).pathname;
 const IMG_RE = /\.(?:webp|png|jpe?g|gif|avif|svg|bmp|ico|webm|mp4|mov)(?:[?#]|$)/i;
 const EVENT_RE = /\/context\/events\/[^?#]+\.json(?:[?#]|$)/i;
 const MANIFEST_RE = /\/context\/events\/evtver\.json(?:\?[^#]*)?$/i; // 版本清单：绕过 SW 缓存，页面用 no-store 直连最新
@@ -215,11 +220,11 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
-    // 只保留当前三张缓存；其余（含旧版 lil-nav-vX、旧带数字版本缓存）一律删除。
+    // 只清理本项目旧版本，避免测试页升级时清空同源其他项目的缓存。
     // v8 起缓存名稳定、不再 bump；译文失效靠 guide.html 开机精准删条目，不在此清。
-    const KEEP = new Set([CACHE_IMG, CACHE_EVT, CACHE_DOC]);
+    const KEEP = new Set([CACHE_IMG, CACHE_EVT, CACHE_DOC, CACHE_TEST]);
     const keys = await caches.keys();
-    await Promise.all(keys.filter(k => !KEEP.has(k)).map(k => caches.delete(k)));
+    await Promise.all(keys.filter(k => /^lil-(?:doc|evt|nav|test)-v\d+$/.test(k) && !KEEP.has(k)).map(k => caches.delete(k)));
     await self.clients.claim();
     /* ⚠️ v210（2026-12-18）：这里绝不能再 await w.navigate(w.url)。
        在 activate 的 waitUntil 里 navigate 受控窗口，导航会和激活流程互相等待形成死锁：
@@ -237,6 +242,16 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // 仅处理同源（google 统计等跨域跳过）
 
+  const testPage = url.pathname === TEST_PAGE;
+  const testData = url.pathname.startsWith(TEST_CONTEXT) && url.pathname.endsWith('.json')
+    && url.searchParams.has('guide_test');
+  if (testPage || testData) {
+    const result = loadTest(req, url, testPage);
+    e.respondWith(result.then(r => r.response));
+    e.waitUntil(result.then(r => r.saved));
+    return;
+  }
+
   // 版本清单绕过 SW：不进任何缓存，由页面用 no-store 直连拿最新（保证开机比对永远新鲜）
   if (MANIFEST_RE.test(url.pathname)) return;
 
@@ -246,6 +261,37 @@ self.addEventListener('fetch', (e) => {
   // 目的：普通用户「刷新一次」就能看到新内容，不需要任何开发者工具操作。
   return e.respondWith(cacheFirstDoc(req, CACHE_DOC));   // 缓存优先（bump 即换新缓存=自动失效），彻底消除「永远慢一拍」
 });
+
+// 普通打开走条件请求。F5 用独立网络地址绕开旧边缘缓存，离线键始终只有一份。
+// 不用超时竞速返回旧页，否则在慢网上刷新仍会落后一版。
+async function loadTest(req, url, isPage) {
+  const key = url.origin + url.pathname;
+  if (isPage && (req.cache === 'reload' || req.cache === 'no-cache')) {
+    url.searchParams.set('_refresh', Date.now());
+  }
+  let response;
+  try {
+    // 临时刷新地址不进入 HTTP 缓存，只保留下面的固定离线键。
+    const fresh = isPage ? url.searchParams.has('_refresh') : url.searchParams.get('guide_test') !== '1';
+    response = await fetch(url.href, {cache: fresh ? 'no-store' : 'no-cache', signal: req.signal});
+  } catch (_) {}
+  if (response && response.status === 200) {
+    const copy = response.clone();
+    const saved = caches.open(CACHE_TEST).then(c => c.put(key, copy)).catch(() => {});
+    return {response, saved};
+  }
+  // 保留真正的 404，防止已删除的事件重新出现。只有断网或服务器故障才兜底。
+  if (!response || response.status >= 500) {
+    try {
+      const cached = await caches.match(key, {cacheName: CACHE_TEST});
+      if (cached) return {response: cached};
+      // 兼容首次升级前已经保存的离线内容。
+      const legacy = await caches.match(key, {cacheName: EVENT_RE.test(key) ? CACHE_EVT : CACHE_DOC});
+      if (legacy) return {response: legacy};
+    } catch (_) {}
+  }
+  return {response: response || new Response('', {status: 504})};
+}
 
 /* 判断响应是否真的是媒体：没有 content-type、或既不是 image/* 也不是 video/* 一律视为坏响应。
    （video/* 是 2026-09-28 补的：扩展包里的 webm 动画要走同一条缓存链路，否则每次都被当坏图回源。）

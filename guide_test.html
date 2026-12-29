@@ -6,8 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#16181d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316181d'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='700' font-family='Arial,Helvetica,sans-serif' text-anchor='middle' fill='%235b8def'%3EL%3C/text%3E%3C/svg%3E">
-<link rel="preload" as="image" href="pic/chikathumb1.png?v=20261028"><link rel="preload" as="image" href="pic/yumithumb1.png?v=20261028"><link rel="preload" as="image" href="pic/ayanethumb1.png?v=20261028"><link rel="preload" as="image" href="pic/sanathumb1.png"><link rel="preload" as="image" href="pic/makotothumb1.png?v=20261028"><link rel="preload" as="image" href="pic/mikuthumb1.png?v=20261028"><link rel="preload" as="image" href="pic/futabathumb1.png?v=20261028"><link rel="preload" as="image" href="pic/rinthumb1.png?v=20261028"><link rel="preload" as="image" href="pic/amithumb1.png?v=20261028"><link rel="preload" as="image" href="pic/mayathumb1.png?v=20261028"><link rel="preload" as="image" href="pic/mollythumb1.png?v=20261028"><link rel="preload" as="image" href="pic/tsuneyothumb1.png?v=20261028"><link rel="preload" as="image" href="pic/utathumb1.png"><link rel="preload" as="image" href="pic/iothumb1.png?v=20261028"><link rel="preload" as="image" href="pic/nodokathumb1.png?v=20261028"><link rel="preload" as="image" href="pic/otohathumb1.png?v=20261028"><link rel="preload" as="image" href="pic/toukathumb1.png?v=20261028"><link rel="preload" as="image" href="pic/yasuthumb1.png"><link rel="preload" as="image" href="pic/norikothumb1.png?v=20261028"><link rel="preload" as="image" href="pic/kirinthumb1.png?v=20261028"><link rel="preload" as="image" href="pic/sarathumb1.png?v=20261028"><link rel="preload" as="image" href="pic/harukathumb1.png?v=20261028"><link rel="preload" as="image" href="pic/kaorithumb1.png?v=20261028"><link rel="preload" as="image" href="pic/chinamithumb1.png?v=20261028"><link rel="preload" as="image" href="pic/karinthumb1.png?v=20261028"><link rel="preload" as="image" href="pic/makithumb1.png?v=20261028"><link rel="preload" as="image" href="pic/yukithumb1.png"><link rel="preload" as="image" href="pic/nikithumb1.png?v=20261028"><link rel="preload" as="image" href="pic/wakanathumb1.png"><link rel="preload" as="image" href="pic/osakothumb1.png?v=20261028"><link rel="preload" as="image" href="pic/tsubasathumb1.png?v=20261028"><link rel="preload" as="image" href="pic/tsukasathumb1.png?v=20261028"><link rel="preload" as="image" href="pic/imanithumb1.png?v=20261028"><link rel="preload" as="image" href="pic/rikathumb1.png?v=20261028"><link rel="preload" as="image" href="pic/naothumb1.png">
-<meta name="docver" content="lil-doc-v210">
+<meta name="docver" content="lil-test-211">
 <title>LIL 事件导航</title>
 <style>
   :root{ --bg:#16181d; --panel:#1d2027; --panel2:#23262f; --text:#e6e6e6; --muted:#9aa0aa; --accent:#5b8def; --warn:#e06464; --line:#2c303a; background:var(--bg); color:var(--text); color-scheme:dark;
@@ -198,8 +197,13 @@ const RELEASE = JSON.parse(document.getElementById('release').textContent);
    命中就给 URL 加 ?v=2 换缓存键、强制回源；其余图片一律不动。 */
 const IMG_V = '20261028';   // 图片版本戳：换图批次日期
 const IMG_V2 = new Set('Friday,Monday,Saturday,Sunday,Thursday,Tuesday,Wednesday,amibeachlust1,amibeachlust10,amibeachlust11,amibeachlust12,amibeachlust13,amibeachlust14,amibeachlust15,amibeachlust16,amibeachlust18,amibeachlust19,amibeachlust2,amibeachlust20,amibeachlust21,amibeachlust22,amibeachlust23,amibeachlust24,amibeachlust25,amibeachlust26,amibeachlust27,amibeachlust3,amibeachlust4,amibeachlust5,amibeachlust6,amibeachlust7,amibeachlust8,amibeachlust9,amithumb1,ayanethumb1,bartwofive1,bartwofive10,bartwofive11,bartwofive12,bartwofive13,bartwofive14,bartwofive15,bartwofive16,bartwofive17,bartwofive18,bartwofive19,bartwofive2,bartwofive20,bartwofive21,bartwofive22,bartwofive23,bartwofive24,bartwofive25,bartwofive26,bartwofive27,bartwofive28,bartwofive29,bartwofive3,bartwofive30,bartwofive31,bartwofive4,bartwofive5,bartwofive6,bartwofive7,bartwofive8,bartwofive9,bathmale1,bathmale2,bathmale3,chikathumb1,chinamithumb1,firstotoha1,firstotoha10,firstotoha11,firstotoha12,firstotoha13,firstotoha14,firstotoha15,firstotoha16,firstotoha17,firstotoha18,firstotoha19,firstotoha2,firstotoha20,firstotoha21,firstotoha22,firstotoha23,firstotoha24,firstotoha25,firstotoha26,firstotoha27,firstotoha28,firstotoha29,firstotoha3,firstotoha30,firstotoha31,firstotoha32,firstotoha33,firstotoha34,firstotoha35,firstotoha36,firstotoha37,firstotoha38,firstotoha39,firstotoha4,firstotoha40,firstotoha41,firstotoha42,firstotoha43,firstotoha44,firstotoha45,firstotoha46,firstotoha5,firstotoha6,firstotoha7,firstotoha8,firstotoha9,futabathumb1,girlbath1,girlbath10,girlbath11,girlbath12,girlbath13,girlbath14,girlbath15,girlbath16,girlbath17,girlbath18,girlbath19,girlbath2,girlbath20,girlbath21,girlbath22,girlbath23,girlbath24,girlbath25,girlbath26,girlbath27,girlbath3,girlbath4,girlbath5,girlbath6,girlbath7,girlbath8,girlbath9,harukathumb1,imanithumb1,iodormten1,iodormten10,iodormten11,iodormten12,iodormten13,iodormten14,iodormten15,iodormten16,iodormten17,iodormten18,iodormten19,iodormten2,iodormten20,iodormten21,iodormten22,iodormten23,iodormten24,iodormten25,iodormten3,iodormten4,iodormten5,iodormten6,iodormten7,iodormten8,iodormten9,iothumb1,kaorihalloween1,kaorihalloween10,kaorihalloween11,kaorihalloween12,kaorihalloween13,kaorihalloween14,kaorihalloween15,kaorihalloween16,kaorihalloween17,kaorihalloween18,kaorihalloween2,kaorihalloween3,kaorihalloween4,kaorihalloween5,kaorihalloween6,kaorihalloween7,kaorihalloween8,kaorihalloween9,kaorithumb1,karinjogs1,karinjogs10,karinjogs11,karinjogs12,karinjogs13,karinjogs14,karinjogs15,karinjogs16,karinjogs17,karinjogs18,karinjogs19,karinjogs2,karinjogs20,karinjogs21,karinjogs22,karinjogs3,karinjogs4,karinjogs5,karinjogs6,karinjogs7,karinjogs8,karinjogs9,karinseconddate1,karinseconddate10,karinseconddate11,karinseconddate12,karinseconddate13,karinseconddate14,karinseconddate15,karinseconddate16,karinseconddate17,karinseconddate18,karinseconddate19,karinseconddate2,karinseconddate20,karinseconddate21,karinseconddate3,karinseconddate4,karinseconddate5,karinseconddate6,karinseconddate7,karinseconddate8,karinseconddate9,karinthirddate1,karinthirddate10,karinthirddate11,karinthirddate12,karinthirddate13,karinthirddate14,karinthirddate15,karinthirddate16,karinthirddate17,karinthirddate18,karinthirddate19,karinthirddate2,karinthirddate20,karinthirddate21,karinthirddate22,karinthirddate23,karinthirddate24,karinthirddate25,karinthirddate26,karinthirddate27,karinthirddate3,karinthirddate4,karinthirddate5,karinthirddate6,karinthirddate7,karinthirddate8,karinthirddate9,karinthumb1,kirinthumb1,makifirstdate1,makifirstdate10,makifirstdate11,makifirstdate12,makifirstdate13,makifirstdate14,makifirstdate15,makifirstdate16,makifirstdate17,makifirstdate18,makifirstdate19,makifirstdate2,makifirstdate20,makifirstdate21,makifirstdate22,makifirstdate23,makifirstdate24,makifirstdate25,makifirstdate26,makifirstdate27,makifirstdate28,makifirstdate3,makifirstdate4,makifirstdate5,makifirstdate6,makifirstdate7,makifirstdate8,makifirstdate9,makithumb1,makotoinn1,makotoinn10,makotoinn11,makotoinn12,makotoinn13,makotoinn14,makotoinn15,makotoinn16,makotoinn17,makotoinn18,makotoinn19,makotoinn2,makotoinn20,makotoinn3,makotoinn4,makotoinn5,makotoinn6,makotoinn7,makotoinn8,makotoinn9,makotothumb1,mayathumb1,mikushed1,mikushed10,mikushed11,mikushed12,mikushed13,mikushed14,mikushed15,mikushed16,mikushed17,mikushed18,mikushed19,mikushed2,mikushed20,mikushed21,mikushed22,mikushed23,mikushed24,mikushed25,mikushed26,mikushed27,mikushed28,mikushed29,mikushed3,mikushed30,mikushed31,mikushed4,mikushed5,mikushed6,mikushed7,mikushed8,mikushed9,mikuthumb1,mikuvac1,mikuvac10,mikuvac11,mikuvac12,mikuvac13,mikuvac14,mikuvac15,mikuvac16,mikuvac17,mikuvac18,mikuvac19,mikuvac2,mikuvac20,mikuvac21,mikuvac3,mikuvac4,mikuvac5,mikuvac6,mikuvac7,mikuvac8,mikuvac9,mollydormgen,mollydormten1,mollydormten10,mollydormten11,mollydormten12,mollydormten13,mollydormten14,mollydormten15,mollydormten16,mollydormten17,mollydormten18,mollydormten19,mollydormten2,mollydormten20,mollydormten21,mollydormten22,mollydormten23,mollydormten24,mollydormten25,mollydormten3,mollydormten4,mollydormten5,mollydormten6,mollydormten7,mollydormten8,mollydormten9,mollymaya1,mollymaya10,mollymaya11,mollymaya12,mollymaya13,mollymaya14,mollymaya16,mollymaya17,mollymaya18,mollymaya19,mollymaya2,mollymaya20,mollymaya21,mollymaya22,mollymaya23,mollymaya24,mollymaya25,mollymaya26,mollymaya27,mollymaya28,mollymaya29,mollymaya3,mollymaya30,mollymaya31,mollymaya32,mollymaya33,mollymaya34,mollymaya35,mollymaya36,mollymaya37,mollymaya38,mollymaya4,mollymaya5,mollymaya6,mollymaya7,mollymaya8,mollymaya9,mollythumb1,nikithumb1,nodokathumb1,norikothumb1,osakothumb1,otohathumb1,pizzakaori1,pizzakaori10,pizzakaori11,pizzakaori12,pizzakaori13,pizzakaori14,pizzakaori15,pizzakaori2,pizzakaori3,pizzakaori4,pizzakaori5,pizzakaori6,pizzakaori7,pizzakaori8,pizzakaori9,postbeach1,postbeach10,postbeach11,postbeach12,postbeach13,postbeach14,postbeach15,postbeach16,postbeach17,postbeach18,postbeach19,postbeach2,postbeach20,postbeach21,postbeach3,postbeach4,postbeach5,postbeach6,postbeach7,postbeach8,postbeach9,rikathumb1,rindormfortyfive1,rindormfortyfive10,rindormfortyfive11,rindormfortyfive12,rindormfortyfive13,rindormfortyfive14,rindormfortyfive15,rindormfortyfive16,rindormfortyfive17,rindormfortyfive18,rindormfortyfive19,rindormfortyfive2,rindormfortyfive20,rindormfortyfive21,rindormfortyfive22,rindormfortyfive23,rindormfortyfive24,rindormfortyfive25,rindormfortyfive26,rindormfortyfive27,rindormfortyfive3,rindormfortyfive4,rindormfortyfive5,rindormfortyfive6,rindormfortyfive7,rindormfortyfive8,rindormfortyfive9,rinthumb1,saradate0,saradate1,saradate10,saradate11,saradate12,saradate13,saradate14,saradate15,saradate16,saradate17,saradate18,saradate19,saradate2,saradate3,saradate4,saradate5,saradate6,saradate7,saradate8,saradate9,sarathumb1,toukathumb1,tsubasathumb1,tsukasathumb1,tsuneyodormten1,tsuneyodormten10,tsuneyodormten11,tsuneyodormten12,tsuneyodormten13,tsuneyodormten14,tsuneyodormten15,tsuneyodormten16,tsuneyodormten17,tsuneyodormten18,tsuneyodormten19,tsuneyodormten2,tsuneyodormten20,tsuneyodormten21,tsuneyodormten22,tsuneyodormten23,tsuneyodormten24,tsuneyodormten25,tsuneyodormten26,tsuneyodormten3,tsuneyodormten4,tsuneyodormten5,tsuneyodormten6,tsuneyodormten7,tsuneyodormten8,tsuneyodormten9,tsuneyomoves1,tsuneyomoves10,tsuneyomoves11,tsuneyomoves12,tsuneyomoves13,tsuneyomoves14,tsuneyomoves15,tsuneyomoves16,tsuneyomoves17,tsuneyomoves18,tsuneyomoves19,tsuneyomoves2,tsuneyomoves20,tsuneyomoves21,tsuneyomoves22,tsuneyomoves23,tsuneyomoves24,tsuneyomoves25,tsuneyomoves26,tsuneyomoves27,tsuneyomoves3,tsuneyomoves4,tsuneyomoves5,tsuneyomoves6,tsuneyomoves7,tsuneyomoves8,tsuneyomoves9,tsuneyothumb1,whatwelove1,whatwelove10,whatwelove11,whatwelove12,whatwelove13,whatwelove14,whatwelove15,whatwelove16,whatwelove17,whatwelove18,whatwelove19,whatwelove2,whatwelove20,whatwelove21,whatwelove22,whatwelove23,whatwelove24,whatwelove25,whatwelove26,whatwelove27,whatwelove28,whatwelove29,whatwelove3,whatwelove30,whatwelove31,whatwelove32,whatwelove33,whatwelove34,whatwelove35,whatwelove36,whatwelove37,whatwelove38,whatwelove39,whatwelove4,whatwelove40,whatwelove41,whatwelove42,whatwelove43,whatwelove44,whatwelove45,whatwelove46,whatwelove47,whatwelove48,whatwelove49,whatwelove5,whatwelove50,whatwelove51,whatwelove52,whatwelove53,whatwelove54,whatwelove55,whatwelove56,whatwelove57,whatwelove58,whatwelove59,whatwelove6,whatwelove60,whatwelove61,whatwelove62,whatwelove63,whatwelove64,whatwelove65,whatwelove66,whatwelove7,whatwelove8,whatwelove9,yumidormtwofive1,yumidormtwofive10,yumidormtwofive11,yumidormtwofive12,yumidormtwofive13,yumidormtwofive14,yumidormtwofive15,yumidormtwofive16,yumidormtwofive17,yumidormtwofive18,yumidormtwofive19,yumidormtwofive2,yumidormtwofive20,yumidormtwofive21,yumidormtwofive22,yumidormtwofive3,yumidormtwofive4,yumidormtwofive5,yumidormtwofive6,yumidormtwofive7,yumidormtwofive8,yumidormtwofive9,yumiramenjob1,yumiramenjob10,yumiramenjob11,yumiramenjob12,yumiramenjob13,yumiramenjob14,yumiramenjob15,yumiramenjob16,yumiramenjob17,yumiramenjob18,yumiramenjob19,yumiramenjob2,yumiramenjob20,yumiramenjob21,yumiramenjob22,yumiramenjob23,yumiramenjob24,yumiramenjob25,yumiramenjob26,yumiramenjob27,yumiramenjob28,yumiramenjob29,yumiramenjob3,yumiramenjob30,yumiramenjob31,yumiramenjob4,yumiramenjob5,yumiramenjob6,yumiramenjob7,yumiramenjob8,yumiramenjob9,yumithumb1'.split(','));
+// Pages 主仓库没有 pic/ 实体。首次访问尚无 SW 接管时直接使用图片仓库。
 function _imgv(u){
-  if(!u || u.indexOf('?') >= 0) return u;
+  if(!u) return u;
+  if(location.hostname === 'anchorfly.github.io' && !navigator.serviceWorker?.controller && u.startsWith('pic/')){
+    u = '/lessons-in-love-pic/' + u;
+  }
+  if(u.indexOf('?') >= 0) return u;
   const b = u.split('/').pop();
   return IMG_V2.has(b.replace(/\.[A-Za-z0-9]+$/, '')) ? u + '?v=' + IMG_V : u;
 }
@@ -222,8 +226,8 @@ function _hydrChain(pairs, over, addNav, forVer){
   }
   if(addNav){
     for(let i=0;i<out.length;i++){
-      out[i].prev = i>0 ? {ci:out[i-1].ci, idx:out[i-1].idx, title:out[i-1].title} : null;
-      out[i].next = i<out.length-1 ? {ci:out[i+1].ci, idx:out[i+1].idx, title:out[i+1].title} : null;
+      out[i].prev = i>0 ? {ci:out[i-1].ci, idx:out[i-1].idx, title:out[i-1].title, label:out[i-1].label} : null;
+      out[i].next = i<out.length-1 ? {ci:out[i+1].ci, idx:out[i+1].idx, title:out[i+1].title, label:out[i+1].label} : null;
     }
   }
   return out;
@@ -279,8 +283,7 @@ const UI_EN = {
   "上一张 (←)": "Previous (←)",
   "下一张 (→)": "Next (→)"
 };
-let LANG = localStorage.getItem("lil_lang") || "zh";
-if(!/^(zh|en|bi)$/.test(LANG)) LANG = "zh";
+let LANG = document.body.dataset.lang || 'zh';
 document.body.dataset.lang = LANG;   // 首帧就按记忆语言显隐正文，避免中英同时露出
 function uiT(zh){ return LANG === 'en' ? (UI_EN[zh] || zh) : zh; }
 function catName(name){
@@ -362,6 +365,35 @@ function applyStaticUI(){
    开机用 _hydrChain 还原为原来的完整链（ci/idx/label/title/missed/prev/next 逐字段一致）。 */
 const ORDER = _hydrChain([[0,0],[0,1],[0,2],[0,4],[11,0],[9,0],[6,0],[0,5],[0,7],[0,8],[0,9],[0,10],[0,11],[0,12],[0,13],[13,0],[13,1],[7,0],[7,1],[5,0],[5,1],[11,1],[11,2],[11,3],[11,4],[11,5],[9,1],[14,0],[14,1],[10,0],[10,1],[12,0],[12,1],[12,2],[12,3],[12,4],[12,5],[8,0],[8,1],[6,1],[0,3],[0,6],[0,47],[4,1],[0,14],[0,15],[0,16],[0,17],[0,18],[0,19],[7,2],[7,3],[7,4],[7,8],[11,6],[11,10],[12,6],[12,7],[8,2],[8,3],[8,4],[8,5],[4,2],[0,20],[0,21],[0,22],[0,23],[0,24],[0,25],[0,26],[13,2],[13,3],[13,4],[13,7],[7,9],[11,11],[14,2],[14,3],[14,4],[14,5],[12,8],[12,9],[8,6],[8,7],[4,3],[0,27],[0,28],[0,29],[0,30],[0,31],[0,32],[0,33],[7,10],[5,2],[5,3],[5,4],[5,5],[5,6],[9,3],[9,4],[10,2],[10,3],[10,4],[10,5],[6,2],[6,3],[6,4],[6,5],[9,2],[4,4],[0,34],[0,35],[0,36],[0,37],[0,38],[0,39],[0,40],[13,8],[11,12],[11,13],[14,6],[14,7],[10,6],[10,7],[12,10],[12,11],[8,8],[8,9],[6,6],[6,7],[11,14],[26,0],[26,1],[27,0],[29,0],[24,0],[25,0],[25,1],[4,5],[0,41],[0,42],[0,43],[0,44],[0,45],[0,46],[13,9],[13,10],[7,11],[5,7],[5,8],[9,8],[10,8],[9,11],[28,0],[26,2],[15,0],[15,1],[15,2],[15,3],[15,4],[15,5],[16,0],[16,1],[16,2],[16,3],[16,4],[16,5],[4,6],[0,48],[0,49],[0,50],[0,51],[0,52],[0,53],[0,54],[5,9],[5,10],[0,55],[0,56],[0,57],[0,58],[0,59],[0,60],[0,61],[0,62],[0,63],[13,11],[0,64],[0,65],[7,13],[0,67],[0,68],[0,69],[0,70],[0,66],[4,7],[14,8],[14,9],[14,10],[14,11],[12,12],[12,13],[12,14],[12,15],[8,10],[8,11],[8,12],[8,13],[6,8],[6,9],[6,10],[6,11],[29,2],[24,2],[25,2],[25,3],[4,8],[5,11],[5,12],[11,15],[11,16],[11,17],[11,18],[9,10],[29,1],[24,1],[0,71],[0,72],[0,73],[0,74],[0,75],[0,76],[0,77],[25,4],[0,78],[0,79],[0,80],[0,81],[0,82],[0,83],[0,84],[26,3],[4,9],[13,12],[13,13],[13,14],[13,15],[7,14],[7,15],[7,16],[7,17],[9,12],[9,13],[9,14],[9,15],[10,10],[10,11],[10,12],[7,12],[10,9],[28,1],[27,2],[30,1],[4,10],[0,85],[0,86],[0,87],[0,88],[0,89],[26,4],[26,5],[0,90],[0,91],[1,0],[1,1],[1,2],[1,3],[1,4],[5,13],[1,5],[11,19],[1,6],[27,1],[30,0],[24,3],[9,16],[9,9],[18,0],[18,1],[18,2],[18,3],[18,4],[17,0],[17,1],[17,2],[17,3],[17,4],[1,7],[1,8],[1,9],[1,10],[1,11],[1,12],[24,4],[24,5],[13,16],[13,17],[7,18],[7,19],[26,6],[26,7],[11,20],[11,21],[28,2],[30,2],[15,6],[15,7],[15,8],[15,9],[16,6],[16,7],[16,8],[16,9],[12,16],[12,17],[12,18],[12,19],[8,14],[8,15],[8,16],[8,17],[29,3],[29,4],[24,7],[24,8],[24,9],[24,11],[24,12],[32,0],[32,1],[23,0],[23,1],[23,2],[23,4],[23,5],[23,6],[1,13],[1,14],[1,15],[1,16],[1,17],[1,18],[24,6],[24,10],[31,0],[31,1],[25,5],[25,6],[5,14],[5,15],[5,16],[5,17],[14,12],[14,13],[14,14],[14,15],[6,12],[6,13],[6,14],[6,15],[19,1],[19,2],[19,3],[19,4],[20,0],[20,1],[20,2],[20,3],[1,19],[1,20],[1,21],[1,22],[1,23],[1,24],[19,0],[27,3],[27,4],[27,5],[13,18],[13,19],[13,20],[13,21],[10,13],[9,18],[9,19],[10,14],[9,20],[10,15],[10,16],[9,17],[21,0],[21,1],[21,2],[21,3],[21,4],[22,0],[22,1],[22,2],[22,3],[22,4],[1,25],[1,26],[1,27],[1,28],[1,29],[1,30],[1,31],[1,32],[1,33],[1,34],[1,35],[1,36],[1,37],[1,38],[1,39],[7,20],[1,40],[11,22],[1,41],[1,42],[1,43],[1,44],[1,45],[1,46],[1,47],[5,18],[1,48],[18,5],[18,6],[18,7],[18,8],[17,5],[17,6],[17,7],[17,8],[26,8],[26,9],[11,23],[11,24],[11,25],[11,26],[4,11],[1,49],[1,50],[1,51],[7,21],[7,22],[1,52],[7,23],[1,53],[1,54],[1,55],[7,24],[13,22],[28,3],[28,4],[29,5],[29,6],[30,3],[30,4],[34,0],[34,1],[33,0],[33,1],[1,56],[1,57],[8,18],[8,19],[8,20],[8,21],[1,58],[1,59],[1,61],[1,62],[1,63],[24,13],[1,64],[1,65],[1,66],[1,67],[5,19],[1,68],[1,69],[1,70],[9,21],[1,71],[1,72],[1,73],[1,74],[1,75],[1,60],[15,10],[15,11],[15,12],[15,13],[32,2],[32,3],[16,10],[16,11],[16,12],[16,13],[12,20],[12,21],[12,22],[12,23],[1,76],[1,77],[1,78],[1,79],[1,80],[13,23],[1,81],[1,82],[1,83],[1,84],[1,85],[1,86],[1,87],[1,88],[30,6],[32,4],[32,5],[23,7],[23,8],[23,10],[24,14],[24,15],[24,16],[24,17],[30,5],[23,9],[31,2],[31,3],[4,12],[25,7],[25,8],[5,20],[5,21],[5,22],[5,23],[6,16],[6,17],[6,18],[6,19],[1,89],[1,90],[1,91],[7,25],[1,92],[1,93],[1,94],[25,9],[1,95],[1,96],[1,97],[24,18],[1,98],[1,99],[1,100],[1,101],[1,102],[1,103],[1,104],[1,105],[1,106],[1,107],[1,108],[20,5],[20,6],[20,7],[20,8],[14,16],[14,17],[14,18],[14,19],[10,17],[10,18],[10,19],[10,20],[20,4],[27,6],[21,5],[21,6],[21,7],[21,8],[35,0],[35,1],[4,13],[27,7],[13,24],[13,25],[13,26],[13,27],[1,109],[1,110],[1,111],[13,5],[13,6],[7,5],[7,6],[7,7],[11,7],[11,8],[11,9],[9,5],[9,6],[9,7],[4,0],[2,0],[2,1],[2,2],[2,3],[2,4],[2,5],[2,6],[2,7],[19,5],[22,5],[22,6],[22,7],[22,8],[19,6],[19,7],[19,8],[22,9],[19,9],[9,22],[26,10],[30,7],[26,11],[26,12],[30,8],[9,23],[9,24],[30,9],[9,25],[11,27],[11,28],[11,29],[18,9],[18,10],[18,11],[18,12],[29,7],[29,8],[17,9],[17,10],[17,11],[17,12],[2,8],[2,9],[2,10],[28,5],[28,6],[37,0],[37,1],[34,2],[34,3],[36,0],[36,1],[33,2],[33,3],[4,14],[2,11],[2,12],[7,26],[12,24],[12,25],[12,26],[8,22],[7,27],[8,23],[8,24],[8,25],[7,28],[7,29],[2,13],[2,15],[2,16],[2,17],[2,18],[2,19],[2,20],[2,21],[26,13],[2,22],[2,23],[2,24],[2,25],[5,24],[2,26],[2,27],[2,28],[2,29],[2,30],[24,19],[2,31],[2,14],[2,32],[2,33],[2,34],[2,35],[2,36],[2,37],[2,38],[2,39],[2,40],[2,41],[2,42],[11,30],[2,43],[13,28],[2,44],[2,45],[2,46],[2,47],[2,48],[2,49],[2,50],[2,51],[2,52],[2,53],[6,20],[6,21],[6,22],[16,14],[16,15],[16,16],[2,54],[2,55],[2,56],[10,21],[10,22],[32,6],[32,7],[32,8],[20,9],[20,10],[20,11],[4,15],[23,3],[5,25],[5,26],[5,27],[24,20],[24,21],[24,22],[14,20],[14,21],[14,22],[15,14],[15,15],[15,16],[15,17],[23,11],[23,12],[23,13],[23,14],[25,10],[25,11],[25,12],[35,2],[35,3],[35,4],[31,4],[31,5],[31,6],[2,57],[2,58],[2,59],[13,29],[13,30],[13,31],[27,8],[27,9],[27,10],[9,26],[9,27],[9,28],[9,29],[19,10],[19,11],[19,12],[19,13],[38,0],[38,1],[38,2],[21,9],[21,10],[21,11],[21,12],[2,60],[2,61],[26,14],[26,15],[26,16],[18,13],[18,14],[18,15],[18,16],[30,10],[30,11],[30,12],[39,0],[39,1],[39,2],[22,10],[22,11],[22,12],[4,16],[2,62],[2,63],[2,64],[2,65],[2,66],[2,67],[2,68],[2,69],[32,9],[2,70],[2,71],[2,72],[2,73],[2,74],[2,75],[2,76],[2,77],[2,78],[2,79],[2,80],[7,30],[7,31],[7,32],[7,33],[11,31],[11,32],[11,33],[37,2],[37,3],[37,4],[10,23],[10,24],[10,25],[17,13],[17,14],[17,15],[17,16],[33,4],[33,5],[33,6],[2,81],[2,82],[2,83],[2,84],[2,85],[2,86],[2,87],[2,88],[2,89],[2,90],[2,91],[2,92],[2,93],[2,94],[13,32],[2,95],[2,96],[2,97],[2,98],[2,99],[2,100],[4,17],[3,0],[3,1],[3,2],[3,3],[3,4],[13,33],[3,5],[3,6],[3,7],[3,8],[3,9],[3,10],[3,11],[3,12],[3,13],[3,14],[3,15],[3,16],[3,17],[3,18],[3,19],[3,20],[7,34],[3,21],[3,22],[3,23],[5,28],[12,27],[8,26],[8,27],[8,28],[5,29],[28,7],[28,8],[13,34],[5,30],[34,4],[34,5],[34,6],[12,28],[29,9],[29,10],[29,11],[10,26],[10,27],[10,28],[32,10],[32,11],[20,12],[20,13],[20,14],[35,5],[36,2],[36,3],[36,4],[16,17],[16,18],[16,19],[6,23],[6,24],[38,3],[23,15],[3,24],[3,25],[14,23],[3,26],[3,27],[3,28],[24,23],[14,24],[3,29],[3,30],[3,31],[14,25],[3,32],[3,33],[19,14],[24,24],[9,30],[3,34],[30,13],[13,35],[25,13],[31,7],[30,14],[31,8],[27,11],[39,3],[15,18],[13,36],[26,17],[39,4],[27,12],[21,13],[25,14],[26,18],[15,19],[15,20],[21,14],[21,15],[11,34],[11,35],[26,19],[33,7],[33,8],[37,5],[37,6],[18,17],[18,18],[18,19],[24,25],[30,15],[23,16],[23,17],[12,29],[17,17],[17,18],[22,13],[22,14],[22,15],[3,35],[3,36],[7,35],[3,37],[3,38],[19,15],[3,39],[32,12],[11,36],[19,16],[3,40],[3,41],[6,25],[17,19],[7,36],[3,42],[32,13],[38,4],[38,5],[4,18],[5,31],[28,9],[28,10],[29,12],[9,31],[9,32],[10,29],[10,30],[34,7],[8,29],[25,15],[25,16],[21,16],[35,6],[35,7],[33,9],[33,10],[31,9],[31,10],[6,26],[3,43],[3,44],[9,33],[3,45],[13,37],[3,46],[22,16],[16,20],[3,47],[19,17],[3,48],[39,5],[39,6],[27,13],[27,14],[3,49],[3,50],[4,19],[3,51],[7,37],[3,52],[14,26],[9,34],[3,53],[7,38],[3,54],[14,27],[9,35],[3,55],[3,56],[14,28],[7,39],[3,57],[3,58],[3,59],[4,20],[3,60],[3,61],[3,62],[3,63],[3,64],[3,65],[3,66],[3,67],[11,37],[37,7],[37,8],[37,9],[24,26],[24,27],[15,21],[20,15],[20,16],[35,8],[36,5],[36,6],[5,32],[5,33],[5,34],[26,20],[26,21],[18,20],[18,21],[15,22],[15,23],[19,18],[19,19],[19,20],[34,8],[34,9],[12,30],[12,31],[12,32],[8,30],[8,31],[16,21],[29,13],[29,14],[30,16],[30,17],[38,6],[38,7],[21,17],[21,18],[16,22],[16,23],[17,20],[17,21],[17,22],[22,17],[22,18],[6,27],[6,28],[6,29],[3,68],[3,69],[37,10],[3,70],[3,71],[3,72],[3,73],[3,74],[3,75],[3,76],[3,77],[18,22],[12,33],[3,78],[3,79],[3,80],[3,81],[3,82],[3,83],[3,84],[7,40],[7,41],[14,29],[14,30],[14,31],[25,17],[25,18],[25,19],[31,11],[31,12],[32,14],[13,38],[23,18],[32,15],[23,19],[23,20],[32,16],[13,39],[31,13],[6,30],[5,35],[36,7],[28,11],[28,12],[11,38],[27,15],[27,16],[27,17],[9,36],[10,31],[39,7],[39,8],[39,9],[35,9],[35,10],[35,11],[36,8],[33,11],[33,12],[6,31],[3,85],[20,17],[3,86],[8,32],[15,24],[23,21],[9,37],[3,87],[11,39],[3,88],[3,89],[9,38],[16,24],[16,25],[3,90],[3,91],[4,21],[3,92],[7,42],[7,43],[7,44],[7,45],[7,46],[7,47],[7,48],[7,49],[7,50],[7,51],[3,93],[3,94],[3,95],[3,96],[3,97],[3,98],[3,99],[3,100],[3,101],[3,102],[22,19],[3,103],[3,104],[5,36],[26,22],[22,20],[5,37],[19,21],[19,22],[19,23],[14,32],[3,105],[14,33],[14,34],[26,23],[24,28],[24,29],[3,106],[38,8],[37,11],[38,9],[37,12],[38,10],[34,10],[18,23],[18,24],[18,25],[30,18],[30,19],[30,20],[34,11],[34,12],[12,34],[12,35],[12,36],[21,19],[21,20],[21,21],[3,107],[3,108],[13,40],[13,41],[28,13],[28,14],[29,15],[24,30],[39,10],[32,17],[32,18],[23,22],[23,23],[33,13],[33,14],[27,18],[27,19],[10,32],[10,33],[15,25],[15,26],[31,14],[8,33],[31,15],[25,20],[8,34],[25,21],[17,23],[17,24],[17,25],[3,109],[3,110],[3,111],[3,112],[3,113],[3,114],[32,19],[19,24],[3,115],[3,116],[3,117],[3,118],[3,119],[14,35],[25,22],[3,120],[3,121],[11,40],[11,41],[20,18],[20,19],[20,20],[35,12],[35,13],[36,9],[36,10],[36,11],[16,26],[16,27],[6,32],[6,33],[7,52],[26,24],[26,25],[24,31],[24,32],[9,39],[9,40],[14,36],[14,37],[19,25],[19,26],[19,27],[17,26],[22,21],[22,22],[22,23],[3,122],[3,123],[3,124],[18,26],[13,42],[5,38],[21,22],[33,15],[33,16],[29,16],[5,39],[12,37],[37,13],[3,125],[3,126]], _NAV_OLD_TITLES, true, false);
 const FLAT = ORDER;
+// 导航链在启动时构造一次。后续按分类、事件坐标直接定位。
+const flatByItem = new Map();
+for(const entry of FLAT){
+  const item = DATA[entry.ci].items[entry.idx];
+  if(!flatByItem.has(item)) flatByItem.set(item, entry);
+}
+function fillNavLabels(items){
+  for(const it of items){
+    for(const target of [it.prev, it.next]){
+      if(target && !target.label) target.label = DATA[target.ci]?.items[target.idx]?.label || '';
+    }
+  }
+}
+for(const c of DATA) fillNavLabels(c.items);
+fillNavLabels(RELEASE?.items || []);
+
+// 一次换页只提交一次 DOM，记录从分类进入正文前的位置。翻页不会覆盖记录。
+const categoryScroll = new Map();
+let currentCategory = null, scrollFrame = 0, searchFrame = 0;
+function showView(html, category = null, detail = false){
+  if(detail && currentCategory !== null) categoryScroll.set(currentCategory, window.scrollY);
+  currentCategory = category;
+  cancelAnimationFrame(searchFrame);
+  cancelAnimationFrame(scrollFrame);
+  document.body.classList.toggle('hasContent', detail);
+  main.innerHTML = html;
+  const y = categoryScroll.get(category) || 0;
+  scrollFrame = requestAnimationFrame(() => window.scrollTo(0, y));
+}
 
 const isChapter = n => /^Chapter\s*\d/i.test(n);
 const isHappy = n => /^HAPPY/i.test(n);
@@ -398,7 +430,6 @@ function renderCrumbs(parts){
   crumbs.innerHTML = html;
 }
 function setCrumbs(parts){
-  window.__curSms = null;   // 任何子层级默认不是短信页（openSms 会在调用后重新设上）
   // 进入任何非首页层级：隐藏两个搜索框（用户要求只在首页显示；原「LIL 事件导航」标题已整体删除）。
   // 所有子层级（分类/事件/版本/内容包/短信/搜索结果）都会走 setCrumbs，一处钩子全覆盖。
   document.body.classList.add('sub');
@@ -449,7 +480,7 @@ function goHome(){
      if(NIB_P && NIB_P.length) h += verCard('Nothing is Beautiful', '', 'openNib()');
     h += '</div>';
   }
-  main.innerHTML = h;
+  showView(h);
 }
 function catCard(c){
   let img = c.icon ? '<img class="cicon" src="'+esc(_imgv(c.icon))+'" alt="">' : '';
@@ -462,7 +493,10 @@ function charCard(c){
   const img = c.icon ? '<img class="cicon" src="'+esc(_imgv(c.icon))+'" alt="'+esc(c.name)+'">' : '';
   return '<div class="card" onclick="openCat('+DATA.indexOf(c)+')">' + img + '</div>';
 }
+// DATA 不变，分类列表和搜索共用同一份分组。
+const groupedItems = new WeakMap();
 function groupItems(items){
+  if(groupedItems.has(items)) return groupedItems.get(items);
   const map = new Map();
   items.forEach((it,idx)=>{
     let g = map.get(it.label);
@@ -474,7 +508,9 @@ function groupItems(items){
     g.title = it.title; g.content = it.content; g.index = idx;
     if(it.chap){ g.chap = it.chap; }
   });
-  return [...map.values()];
+  const result = [...map.values()];
+  groupedItems.set(items, result);
+  return result;
 }
 // 第二层按 Chapter 分层（角色 / HAPPY SCENES）：把连续同章节的事件切成一组。
 // 返回 null 表示该分类不分层（Chapter N 分类本就单一章节 / 无章节数据），回退平铺。
@@ -551,7 +587,7 @@ function openCat(i){
     for(const g of grouped) h += isGen ? renderGenItem(g, i) : renderItem(g, i);
     h += '</div>';
   }
-  main.innerHTML = h;
+  showView(h, i);
 }
 function renderSmsItem(sms, i, k){
   return '<div class="item" onclick="openSms('+i+','+k+')">'
@@ -626,25 +662,21 @@ function smsMergeStructure(skeletonHtml, lines){
 }
 // 短信第三层：图片 + 对话（内容与事件同款标注，但不进入全局 prev/next 链）
 // 支持三语：context/sms_skeletons.json 为英文骨架；若 context/events/{label}.json 存在则优先用其三语 lines 渲染
-/* 短信骨架外置（2026-12-18 首屏瘦身）：47 条短信的英文骨架（含 <img> / scene-cap / .opt）
-   原先内嵌在 data 的 sms.content 里占 500KB+；现在统一放 context/sms_skeletons.json，
-   打开短信时按需取一次（SW 走 doc 缓存，之后秒开）。渲染流程与原实现完全一致。 */
-let _smsSkel = null, _smsSkelP = null;
+// 短信骨架按需加载，并发请求共用一次读取。失败后下次打开可重新尝试。
+let _smsSkelP;
 function _loadSmsSkel(){
-  if(_smsSkel) return Promise.resolve(_smsSkel);
-  if(_smsSkelP) return _smsSkelP;
-  _smsSkelP = fetch('context/sms_skeletons.json').then(function(r){
-    if(!r.ok) throw new Error('HTTP ' + r.status);
-    return r.json();
-  }).then(function(d){ _smsSkel = d || {}; return _smsSkel; });
-  _smsSkelP.catch(function(){ _smsSkelP = null; });
+  if(!_smsSkelP){
+    _smsSkelP = readGuideJson('context/sms_skeletons.json').catch(() => {
+      _smsSkelP = null;
+      return {};
+    });
+  }
   return _smsSkelP;
 }
 function openSms(i, k){
   const c = DATA[i], sms = c.sms[k];
   // 短信面包屑 + meta 标题都挂 data-lab，语言切换时随 refreshTitles 一起刷新（与事件保持一致）
   setCrumbs([{cat:c.name, onClick:'openCat('+i+')'},{label:dispTitleText(sms), lab:sms.label}]);
-  window.__curSms = {i:i, k:k};   // 记下当前短信坐标，供键盘 ←/→ 在本组内翻页
   let h = '';   // 「← 返回 XXX」已去掉（2026-10-04），面包屑自带返回入口
   /* 元信息行已去掉（2026-10-04 用户要求，与事件页一致）：标题/label 面包屑里都有 */
   /* 短信组内翻页（2026-10-04 用户要求）：上一个/下一个只在本分类的短信列表内走，
@@ -659,31 +691,16 @@ function openSms(i, k){
     h += '</div>';
   }
   h += '<div class="content"><span class="loading" data-ui="加载中…">'+uiT('加载中…')+'</span></div>';
-  main.innerHTML = h;
-  // 尝试用 events/{label}.json 的三语 lines 替换（若有），保持中/英/对照一致
+  showView(h, null, true);
+  const box = main.querySelector('.content');
   const label = sms.label;
-  const contentBox = main.querySelector('.content');
-  const draw = function(skel){
-    if(!contentBox || !contentBox.isConnected) return;
-    const fill = (d) => {
-      if(!contentBox || !contentBox.isConnected) return;
-      if(d && d.lines && d.lines.length){
-        renderLinesChunked(smsMergeStructure(skel, d.lines), contentBox);
-        const meta = main.querySelector('.meta');
-        if(meta){ const b = meta.querySelector('b'); if(b) b.innerHTML = dispTitle(sms); }
-      } else if(skel){
-        contentBox.innerHTML = skel;   // 没有译文 JSON 时退回英文骨架（与旧行为一致）
-      }
-    };
-    if(_evCache[label]) Promise.resolve(_evCache[label]).then(fill);
-    else { (_evReady[label] = _evReady[label] || []).push(fill); fetchEvent(label); }
-  };
-  if(_smsSkel) draw(_smsSkel[label] || '');
-  else _loadSmsSkel().then(function(){
-    if(window.__curSms && window.__curSms.i === i && window.__curSms.k === k) draw(_smsSkel[label] || '');
-  }).catch(function(){
-    if(!contentBox || !contentBox.isConnected) return;
-    contentBox.innerHTML = '<span class="loading" data-ui="（无正文数据）">'+uiT('（无正文数据）')+'</span>';
+  Promise.all([_loadSmsSkel(), fetchEvent(label)]).then(([skeletons, data]) => {
+    if(!box.isConnected) return;
+    const skeleton = skeletons[label] || '';
+    if(data?.lines?.length) renderLinesChunked(smsMergeStructure(skeleton, data.lines), box);
+    else if(skeleton) box.innerHTML = skeleton;
+    else renderLinesChunked([], box);
+    prefetchNeighbors(box);
   });
 }
 // 版本更新事件组：二级列表 + 组内闭环导航
@@ -704,11 +721,11 @@ function openRelease(){
   h += '<div class="list">';
   for(const e of (RELEASE.items || [])) h += renderRelItem(e);
   h += '</div>';
-  main.innerHTML = h;
+  showView(h);
 }
 // ---------- 历史版本事件（§3.6）：第一层 版本列表 → 第二层 该版本事件 → 第三层 事件内容 ----------
 // 与首页「版本更新事件」卡片的分工：卡片永远是「当前最新版」，这里只放最新版之前的版本。
-// 第三层 prev/next 走全局 1364 链（rel=3 只影响面包屑与返回按钮），与普通事件完全一致。
+// 第三层使用当前版本的组内导航。
 let curVer = -1;                       // 当前正在浏览的历史版本索引
 function renderVerItem(e){
   // 可错过事件：正常标题仍占主位、分类芯片对齐其他事件；替代标题作为右侧额外信息。
@@ -743,7 +760,6 @@ function openCarePackages(){
   if(!CARE_P || !CARE_P.length){ goHome(); return; }
   curPkg = -1;
   curSec = 'care';                        // 从 NIB 切回来时重置
-  _curView = function(){ openCarePackages(); };   // 预载完成时的自动重绘要重绘【当前】视图，不设就回跳首页
   setCrumbs([{key:'扩展包'}]);
   /* 与其他二级页一致：用 .list + .item 的行列表，不再用大卡片
      （大卡片每行 8 个、很空，用户反馈「太空了」）。 */
@@ -754,20 +770,17 @@ function openCarePackages(){
        + '</div>';
   });
   h += '</div>';
-  main.innerHTML = h;
-  window.scrollTo(0,0);
+  showView(h);
 }
 function openNib(){
   if(!NIB_P || !NIB_P.length){ goHome(); return; }
   curSec = 'nib'; curPkg = 0;
-  _curView = function(){ openNib(); };      // 接线点6：预载完成时重绘本视图，不设就跳回首页
   const p = NIB_P[0];
   setCrumbs([{label:'Nothing is Beautiful'}]);
   let h = '<div class="list">';
   for(let i=0;i<p.items.length;i++) h += renderPkgItem(p.items[i], i);
   h += '</div>';
-  main.innerHTML = h;
-  window.scrollTo(0,0);
+  showView(h);
 }
 function renderPkgItem(e, i){
   const c = DATA[e.ci]; const it = c && c.items[e.idx];
@@ -780,13 +793,11 @@ function openCarePackage(k){
   if(!p){ openCarePackages(); return; }
   curPkg = k;
   curSec = 'care';                        // 同上
-  _curView = function(){ openCarePackage(k); };   // 同上：否则全量预载一完成就被拉回首页
   setCrumbs([{key:'扩展包', onClick:'openCarePackages()'},{pkg:p.name}]);
   let h = '<div class="meta" data-pkg="'+escA(p.name)+'">'+esc(pkgName(p.name))+'</div><div class="list">';
   for(let i=0;i<p.items.length;i++) h += renderPkgItem(p.items[i], i);
   h += '</div>';
-  main.innerHTML = h;
-  window.scrollTo(0,0);
+  showView(h);
 }
 
 function openVersions(){
@@ -798,7 +809,7 @@ function openVersions(){
     h += verCard(v.version, '<span data-count-events="'+v.items.length+'">'+countEvents(v.items.length)+'</span>', 'openVersion('+k+')');
   });
   h += '</div>';
-  main.innerHTML = h;
+  showView(h);
 }
 function openVersion(k){
   const v = VERSIONS[k];
@@ -808,15 +819,15 @@ function openVersion(k){
   let h = '<div class="list">';
   for(const e of v.items) h += renderVerItem(e);
   h += '</div>';
-  main.innerHTML = h;
+  showView(h);
 }
 function openEvent(i,idx,rel){
   const c = DATA[i], it = c.items[idx];
-const relPos = RELEASE && RELEASE.items.length
+  const relPos = rel === 1 && RELEASE && RELEASE.items.length
     ? RELEASE.items.findIndex(e => e.ci === i && e.idx === idx) : -1;
   const inRel = rel === 1 && relPos >= 0;
   const inVer = rel === 3 && curVer >= 0;
-  const inPkg = rel === 4 && curPkg >= 0;     // 历史版本浏览（面包屑/返回按钮）
+  const inPkg = rel === 4 && curPkg >= 0;
   // 历史版本组内闭环：只在本版本列表内走，头尾禁用（不再跳到 1364 全局链）
   const verPos = (inVer && VERSIONS[curVer])
     ? VERSIONS[curVer].items.findIndex(e => e.ci === i && e.idx === idx) : -1;
@@ -882,9 +893,8 @@ const relPos = RELEASE && RELEASE.items.length
     nav += '</div>';
   } else {
     // 全局链上的位置（DATA 顺序跨分类）
-    const pos = FLAT.findIndex(e => e.ci === i && e.idx === idx);
-    if(pos >= 0){
-      const cur = FLAT[pos];
+    const cur = flatByItem.get(it);
+    if(cur){
       nav = '<div class="evnav">';
       nav += navBtn('prev', cur.prev, cur.prev ? 'openEvent('+cur.prev.ci+','+cur.prev.idx+')' : '', '← 上一个', '无上一个事件');
       nav += navBtn('next', cur.next, cur.next ? 'openEvent('+cur.next.ci+','+cur.next.idx+')' : '', '下一个 →', '无下一个事件');
@@ -899,8 +909,17 @@ const relPos = RELEASE && RELEASE.items.length
   /* 元信息行已去掉（2026-10-04 用户要求）——标题和 label 面包屑里都有，属重复。
      仅保留「可错过事件」徽标（有信息量，且别处没有）。 */
   if(it.missed) h += '<div class="meta"><span class="badge" data-ui="⚠ 可错过事件">'+uiT('⚠ 可错过事件')+'</span></div>';
-  h += '<div class="content">'+it.content+'</div>';
-  main.innerHTML = h;
+  const pending = '<span class="loading" data-ui="加载中…">'+uiT('加载中…')+'</span>';
+  h += '<div class="content">'+(it.hasContent ? pending : (it.content || ''))+'</div>';
+  showView(h, null, true);
+  if(it.hasContent){
+    const box = main.querySelector('.content');
+    fetchEvent(it.label).then(data => {
+      if(!box.isConnected) return;
+      renderLinesChunked(data?.lines || [], box);
+      prefetchNeighbors(box);
+    });
+  }
   /* 翻页后不再把焦点塞给正文框（2026-10-14）：
      .content 已改为高度自适应、无内部滚动，↑/↓ 由整页滚动承载，
      聚焦 .content 反而会让上下键「滚一个不滚的容器」。焦点交给 body，
@@ -908,30 +927,28 @@ const relPos = RELEASE && RELEASE.items.length
   try { document.body.focus({preventScroll:true}); } catch(_e){}
 }
 
-// 搜索（标题 / label 分开）
+// 搜索索引延迟到第一次输入。标题、错过提示按当前语言匹配，短信单独保留组内坐标。
+let searchRows;
+function getSearchRows(){
+  if(searchRows) return searchRows;
+  searchRows = [];
+  DATA.forEach((c,ci) => {
+    const add = (g,smsIndex) => {
+      if(!g?.label) return;
+      searchRows.push({ci,c,g,smsIndex,label:g.label.toLowerCase()});
+    };
+    for(const item of groupItems(c.items)) add(item);
+    (c.sms || []).forEach(add);
+  });
+  return searchRows;
+}
 function runSearch(q, mode){
   setCrumbs([{search:{mode:mode, q:q}}]);
   /* 搜索结果页要保留搜索框 —— 否则没法改关键词，太反逻辑（用户反馈）。
      setCrumbs 会给 body 加 sub 类来隐藏搜索框，这里立刻去掉。 */
   document.body.classList.remove('sub');
-  let res = [];
-  DATA.forEach((c,ci)=>{
-    groupItems(c.items).forEach(g=>{
-      let hit = mode==='title'
-        ? titleMatches(g,q)
-        : g.label.toLowerCase().includes(q);
-      if(hit) res.push({ci,c,g});
-    });
-    /* 短信是独立数组 c.sms，不在 c.items 里：一并纳入搜索，
-       否则按 label（如 mollyhalloween5nude）或短信标题永远搜不到。 */
-    (c.sms||[]).forEach((s,k)=>{
-      if(!s || !s.label) return;
-      let hit = mode==='title'
-        ? titleMatches(s,q)
-        : s.label.toLowerCase().includes(q);
-      if(hit) res.push({ci,c,g:s,smsIndex:k});
-    });
-  });
+  const res = getSearchRows().filter(row => mode === 'title'
+    ? titleMatches(row.g,q) : row.label.includes(q));
   let h = '<div class="meta" data-search-meta data-q="'+escA(q)+'" data-n="'+res.length+'" data-mode="'+escA(mode)+'">'+esc(searchMetaText(q,res.length,mode))+'</div><div class="list search-results">';
   if(res.length===0) h += '<div class="empty" data-ui="无匹配结果">'+uiT('无匹配结果')+'</div>';
   for(const r of res){
@@ -944,7 +961,7 @@ function runSearch(q, mode){
     }
   }
   h += '</div>';
-  main.innerHTML = h;
+  showView(h);
 }
 // 任一框输入时清空另一框，保证两种搜索互不影响
 function doTitleSearch(){
@@ -957,10 +974,22 @@ function doLabelSearch(){
   const q = searchLabelBox.value.trim().toLowerCase();
   if(q) runSearch(q,'label'); else goHome();
 }
-searchTitleBox.addEventListener('input', doTitleSearch);
-searchTitleBox.addEventListener('keydown', e=>{ if(e.key==='Enter') doTitleSearch(); });
-searchLabelBox.addEventListener('input', doLabelSearch);
-searchLabelBox.addEventListener('keydown', e=>{ if(e.key==='Enter') doLabelSearch(); });
+function bindSearch(box, search){
+  const schedule = () => {
+    cancelAnimationFrame(searchFrame);
+    searchFrame = requestAnimationFrame(search);
+  };
+  box.addEventListener('input', e => { if(!e.isComposing) schedule(); });
+  box.addEventListener('compositionend', schedule);
+  box.addEventListener('keydown', e => {
+    if(e.key === 'Enter' && !e.isComposing){
+      cancelAnimationFrame(searchFrame);
+      search();
+    }
+  });
+}
+bindSearch(searchTitleBox, doTitleSearch);
+bindSearch(searchLabelBox, doLabelSearch);
 
 // 第三层文本缩放（滑块 + localStorage 记忆）
 const zoomEl = document.getElementById('zoom');
@@ -983,131 +1012,8 @@ zoomEl.addEventListener('input', () => applyZoom(parseFloat(zoomEl.value)));
 })();
 
 goHome();
-applyStaticUI();
-
-/* 第三层级标记（2026-10-08）：页面出现 .content（事件/短信正文框）时给 body 加 hasContent。
-   用途：① 文本大小滑块只在第三层级显示 ② 左右留白收窄。
-   挂 MutationObserver 而不是改十几个 open* 函数 —— 所有层级自动覆盖，将来新增也生效。 */
+// 键盘与点击使用相同的组内目标，避免在离开短信或扩展包后继续沿旧列表翻页。
 (function(){
-  const sync = () => document.body.classList.toggle('hasContent', !!main.querySelector('.content'));
-  new MutationObserver(sync).observe(main, {childList:true, subtree:true});
-  sync();
-})();
-</script>
-<script>
-// 第二层滚动位置记忆（方案 A，2026-09-03 新增，do NOT remove）：
-// 从第二层点进第三层的那一刻记下滚动位置；从第三层返回第二层时滚回原处。
-// 在第三层内翻页（上一个/下一个 按钮 或 键盘 ←/→）**不会**覆盖已记录的位置
-// —— 由 curCat 在首次进入第三层后置空来保证（用户明确：翻页后返回不必回原位）。
-// 走「首页 / 版本更新组」时同样置空，避免把首页滚动误记成某分类的位置。
-(function(){
-  var _oc2 = openCat;
-  var _oe2 = openEvent;
-  var _gh2 = goHome;
-  var _or2 = openRelease;
-  var _ovs2 = openVersions;
-  var _ov2 = openVersion;
-  var _os2 = openSms;
-  var catScroll = {};   // 分类索引 -> 离开第二层时的滚动位置(px)
-  var curCat = null;    // 当前第二层显示的分类索引；离开第二层后即置空
-  function curY(){
-    return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
-  }
-  // 换页后统一回到顶部（等一帧，确保 innerHTML 已布局完成再滚动）。
-  // 背景：整页 innerHTML 被替换时浏览器会保留原 scrollY，而「历史版本事件」卡片在首页最底部，
-  // 点进去就停在列表最下面。除 openCat（回分类列表会还原上次位置）外，所有导航都回顶部。
-  // ⚠️ window._skipScrollTop：全量预载完成时 _curView() 会重绘当前视图刷标题，
-  //    那不是用户主动换页，不该把人从阅读位置拽回顶部 —— 重绘前会置上这个标记。
-  function toTop(){
-    if(window._skipScrollTop) return;
-    requestAnimationFrame(function(){ window.scrollTo(0, 0); });
-  }
-  openCat = function(i){
-    var r = _oc2.apply(null, arguments);
-    curCat = (typeof i === 'number') ? i : null;
-    var y = (curCat !== null) ? (catScroll[curCat] || 0) : 0;
-    // 等一帧，确保 innerHTML 已完成布局再滚动（第二层是纯文字行，高度稳定）
-    requestAnimationFrame(function(){ window.scrollTo(0, y); });
-    return r;
-  };
-  openEvent = function(){
-    if(curCat !== null){        // 只记录「从第二层点进去的那一刻」
-      catScroll[curCat] = curY();
-      curCat = null;
-    }
-    var r = _oe2.apply(null, arguments);
-    toTop();
-    return r;
-  };
-  // 短信三级页：与 openEvent 同款——记录并清空 curCat（返回列表一律回顶部，与事件一致）+ 回顶部
-  openSms = function(){
-    if(curCat !== null){ catScroll[curCat] = curY(); curCat = null; }
-    var r = _os2.apply(null, arguments);
-    toTop();
-    return r;
-  };
-  goHome      = function(){ curCat = null; var r = _gh2.apply(null, arguments);  toTop(); return r; };
-  openRelease = function(){ curCat = null; var r = _or2.apply(null, arguments);  toTop(); return r; };
-  openVersions = function(){ curCat = null; var r = _ovs2.apply(null, arguments); toTop(); return r; };
-  openVersion = function(k){ curCat = null; var r = _ov2.apply(null, arguments);  toTop(); return r; };
-})();
-</script>
-<script>
-// 键盘翻页：←/→ 在已打开事件的「上一个/下一个」间切换（版本更新组内闭环 / 全局链），
-// 输入框/文本域聚焦时不触发。纯新增，不改动其他逻辑。
-(function(){
-  var _oe = openEvent;
-  var curOpen = null;
-  openEvent = function(ci, idx, rel){
-    curOpen = {ci: ci, idx: idx, rel: rel || 0};
-    return _oe.apply(null, arguments);
-  };
-  var _gh = goHome;      goHome = function(){ curOpen = null; return _gh.apply(null, arguments); };
-  var _oc = openCat;     openCat = function(i){ curOpen = null; return _oc.apply(null, arguments); };
-  var _or = openRelease; openRelease = function(){ curOpen = null; return _or.apply(null, arguments); };
-  var _ovs = openVersions; openVersions = function(){ curOpen = null; return _ovs.apply(null, arguments); };
-  var _ov = openVersion; openVersion = function(k){ curOpen = null; return _ov.apply(null, arguments); };
-  var _os = openSms;      openSms = function(i,k){ curOpen = null; return _os.apply(null, arguments); };
-  function evGo(dir){
-    if(!curOpen) return;
-    var arr, pos;
-    if(curOpen.rel === 2){          // 通用场景组内闭环：只在本分类内部翻
-      var cc = DATA[curOpen.ci];
-      var gi = cc && cc.items[curOpen.idx];
-      if(!gi) return;
-      var gt = dir < 0 ? gi.prev : gi.next;
-      if(gt) openEvent(gt.ci, gt.idx, 2);
-      return;
-    }
-    if(curOpen.rel === 3 && curVer >= 0 && VERSIONS[curVer]){
-      // 历史版本组内闭环：版本列表项没有 prev/next 字段，按数组下标取邻居
-      var vs = VERSIONS[curVer].items;
-      var vp = vs.findIndex(function(e){ return e.ci === curOpen.ci && e.idx === curOpen.idx; });
-      if(vp < 0) return;
-      var vt = dir < 0 ? vs[vp - 1] : vs[vp + 1];
-      if(vt) openEvent(vt.ci, vt.idx, 3);
-      return;
-    }
-    if(curOpen.rel === 4 && curPkg >= 0 && CUR_P()[curPkg]){
-      // 扩展包组内闭环：与历史版本同理，按数组下标取邻居（items 只有 {ci,idx}）
-      var ps = CUR_P()[curPkg].items;
-      var pp = ps.findIndex(function(e){ return e.ci === curOpen.ci && e.idx === curOpen.idx; });
-      if(pp < 0) return;
-      var pt = dir < 0 ? ps[pp - 1] : ps[pp + 1];
-      if(pt) openEvent(pt.ci, pt.idx, 4);
-      return;
-    }
-    if(curOpen.rel === 1 && RELEASE && RELEASE.items.length){
-      pos = RELEASE.items.findIndex(function(e){ return e.ci === curOpen.ci && e.idx === curOpen.idx; });
-      arr = RELEASE.items;
-    } else {
-      pos = FLAT.findIndex(function(e){ return e.ci === curOpen.ci && e.idx === curOpen.idx; });
-      arr = FLAT;
-    }
-    if(pos < 0) return;
-    var tgt = dir < 0 ? arr[pos].prev : arr[pos].next;
-    if(tgt) openEvent(tgt.ci, tgt.idx, curOpen.rel);
-  }
   window.addEventListener('keydown', function(e){
     var t = e.target;
     if(t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
@@ -1129,22 +1035,10 @@ applyStaticUI();
       else if(e.key === 'Escape'){ e.preventDefault(); window.__lbClose(); }
       return;
     }
-    /* 短信页：←/→ 在本组短信内翻页（2026-10-04）。
-       注意必须拦在 evGo 之前 —— evGo 用的是 curOpen（上次打开事件的残留坐标），
-       在短信页按 ←/→ 会跳到不相干的事件。 */
-    if(window.__curSms && e.key === 'ArrowLeft' || window.__curSms && e.key === 'ArrowRight'){
-      e.preventDefault();
-      if(e.repeat) return;
-      var _g = (DATA[window.__curSms.i].sms) || [];
-      var _nk = window.__curSms.k + (e.key === 'ArrowLeft' ? -1 : 1);
-      if(_nk >= 0 && _nk < _g.length) openSms(window.__curSms.i, _nk);   // 头尾不循环
-      return;
-    }
     if(e.key === 'ArrowLeft' || e.key === 'ArrowRight'){
-      // 始终拦住默认行为：长按时浏览器会连续派发 keydown（e.repeat=true）并横向滚动页面
+      const kind = e.key === 'ArrowLeft' ? 'prev' : 'next';
       e.preventDefault();
-      if(e.repeat) return;          // 长按只响应第一次 —— 按一下翻一个事件
-      evGo(e.key === 'ArrowLeft' ? -1 : 1);
+      if(!e.repeat) main.querySelector('.evnav [data-nav="'+kind+'"]')?.click();
     }
   });
 })();
@@ -1154,7 +1048,14 @@ applyStaticUI();
 /* ===== 三语框架 ===== */
 const EVENTS_BASE = "context/events";
 /* LANG 已在页面主脚本开头初始化（UI 文案首帧就要按语言渲染） */
-const _evCache = {};   // label -> Promise<json>
+// F5 对本次使用的 JSON 也绕过边缘旧副本。SW 将不同请求地址归一到固定离线键。
+const guideRequest = performance.getEntriesByType('navigation')[0]?.type === 'reload' ? Date.now() : 1;
+async function readGuideJson(path, priority = 'auto'){
+  const cache = guideRequest === 1 ? 'no-cache' : 'no-store';
+  const response = await fetch(path + '?guide_test=' + guideRequest, {cache, priority});
+  if(!response.ok) throw Object.assign(new Error('HTTP ' + response.status), {status:response.status});
+  return response.json();
+}
 /* ===== 全量中文标题（label -> 中文），内嵌 ===== */
 /* 目的：中文是默认语言，标题不该等 context/events/*.json 逐个 fetch 完才显示；
         现在首帧即可出中文。events json 里已不再保留 title_zh（用 label 在此表对应）。
@@ -1227,14 +1128,10 @@ var ZH_TITLES_BUILTIN = {"alexisevent":"Alexis 情感失语症","amibjrepx":"口
 var ZH_TITLE = Object.assign({}, ZH_TITLES_BUILTIN);   // 初始即带全量中文标题
 var ZH_TITLE_HDR = "2026-09-16 17:04";   // 内嵌时间，便于排查
 var ZH_MISSED = {};    // label -> 「错过时显示」标题中文（missed_zh.json；无译文则回退英文）
-(function(){
-  try{
-    fetch("context/missed_zh.json", {cache:"no-store"})
-      .then(function(r){ return r.json(); })
-      .then(function(j){ ZH_MISSED = j || {}; try{ refreshTitles(); }catch(e){} })  // 到货后补刷一次（渲染早于 fetch 的情况）
-      .catch(function(){});           // 失败（如 file:// 协议）则静默回退英文
-  }catch(e){}
-})();
+readGuideJson('context/missed_zh.json').then(data => {
+  ZH_MISSED = data || {};
+  if(!refreshTitleSearch()) refreshMissedTitles();
+}).catch(() => {});
 /* 「错过时显示」红字：与主标题同一套切换规则（zh→中文，无译文回退英文 / en→英文 / bi→中文为主+英文副行）
    注意：ZH_MISSED 是异步 fetch 的，切语言时若还没到，会短暂显示英文；到货后下次 refreshTitles 即正常。 */
 function missTxt(label, en){          // 纯文本版（搜索、title 提示用）
@@ -1259,15 +1156,15 @@ function missOf(label){               // 取该事件的英文错过标题（供
   if((it.missedTitles || []).length) return it.missedTitles.join(' / ');
   return it.missedAlt || "";          // 旧字段回退：missedTitles 是运行时构建的，原始数据可能只有 missedAlt
 }
-let _curView = function(){ goHome(); };   // 当前视图重绘闭包，供语言切换时刷新标题
 
 function setLang(l){
   LANG = l;
   document.body.dataset.lang = l;
-  localStorage.setItem("lil_lang", l);
+  try { localStorage.setItem('lil_lang', l); } catch(_) {}
   /* 不重渲染正文：正文显隐由 [data-lang] CSS 控制。UI 文案（面包屑/按钮/徽标/计数）
      全部带 data-ui 等标记，就地换成当前语言 → 滚动位置/阅读位置保持不变。 */
-  refreshUI();
+  if(refreshTitleSearch()) applyStaticUI();
+  else refreshUI();
 }
 function _esc(s){return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 /* Ren'Py 文本标签 → HTML（与 build_nav.py 的 esc_html_rpy 对齐）
@@ -1276,6 +1173,7 @@ function _esc(s){return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").repla
    未知标签（{w}{nw}{fast}{cps}{k}…）一律剥除，避免裸标签露出。 */
 function _fmt(s){
   let t = _esc(s||"");
+  if(!t.includes('{') && !t.includes('[[') && !t.includes(']]') && !t.includes('\\n')) return t;
   /* Ren'Py 里 `[[` / `]]` 是字面量方括号的转义（源码写 [[redacted]，游戏显示 [redacted]）。
      数据里保留的是原始转义形态，这里反转义，否则会多出一个方括号。 */
   t = t.replace(/\[\[/g,"[").replace(/\]\]/g,"]");
@@ -1354,14 +1252,30 @@ function dispTitleText(item){
 }
 /* 双语搜索：当前语言下「事件标题」是否命中查询 q。
    en = 英文标题 + 英文错过文案；bi = 中英都搜；zh = 只搜中文（无中文译文才回退英文） */
+function refreshTitleSearch(){
+  const search = window.__crumbParts?.[0]?.search;
+  if(search?.mode !== 'title') return false;
+  const y = window.scrollY;
+  runSearch(search.q, search.mode);
+  cancelAnimationFrame(scrollFrame);
+  window.scrollTo(0, y);
+  return true;
+}
+const titleTerms = new WeakMap();
 function titleMatches(g, q){
-  const raw = (g.title||"");
-  const sn = smsNo(raw);
-  if(sn) return ('message ' + sn).includes(q) || smsZhTitle(sn).toLowerCase().includes(q);
-  const en = smsEnTitle(raw).toLowerCase();
-  const zh = (g.label ? (ZH_TITLE[g.label] || raw) : raw).toLowerCase();
-  const alt = (g.missedTitles||[]).map(t=>t.toLowerCase());
-  const altZh = (g.label ? ((ZH_MISSED && ZH_MISSED[g.label]) || "") : "").toLowerCase();   // 错过标题的中文
+  let terms = titleTerms.get(g);
+  const translated = ZH_TITLE[g.label], missed = ZH_MISSED[g.label];
+  if(!terms || terms.translated !== translated || terms.missed !== missed){
+    const raw = g.title || '', sn = smsNo(raw);
+    terms = {translated, missed, sn,
+      en: sn ? 'message ' + sn : raw.toLowerCase(),
+      zh: sn ? smsZhTitle(sn) : (translated || raw).toLowerCase(),
+      alt:(g.missedTitles || []).map(t => t.toLowerCase()),
+      altZh:(missed || '').toLowerCase()};
+    titleTerms.set(g, terms);
+  }
+  const {sn,en,zh,alt,altZh} = terms;
+  if(sn) return en.includes(q) || zh.includes(q);
   if(LANG === 'en') return en.includes(q) || alt.some(t=>t.includes(q));
   if(LANG === 'bi') return en.includes(q) || zh.includes(q) || alt.some(t=>t.includes(q)) || (!!altZh && altZh.includes(q));
   /* zh：只匹配界面上看得见的文字 —— 中文标题 + 错过时文案的中文版。
@@ -1404,7 +1318,9 @@ function refreshTitles(){
       el.innerHTML = dispTitle(it);
     }
   });
-  /* 「错过时显示」整段重建：切语言时前缀也要跟着变，不能只换红字 */
+  refreshMissedTitles();
+}
+function refreshMissedTitles(){
   document.querySelectorAll('[data-miss]').forEach(el => {
     const en = el.dataset.missen || missOf(el.dataset.miss);
     if(en) el.innerHTML = missHintInner(el.dataset.miss, en);
@@ -1443,194 +1359,75 @@ function refreshUI(){
   refreshTitles();
 }
 
-/* 拉取某事件的对照 JSON（带缓存） */
-const _evReady = {};   // label -> [回调]，数据就绪后触发（用于无缝渲染）
-function _fetchJson(url, tries){
-  return fetch(url).then(r => {
-    if(!r.ok) throw {status:r.status};           // HTTP 错误（404 等）：不重试
-    return r.json();
-  }).catch(e => {
-    /* 网络层错误（ERR_INSUFFICIENT_RESOURCES / Failed to fetch）：无 status，重试 */
-    if(e && e.status) throw e;                    // 真·HTTP 错误，直接抛
-    if((tries||0) < 5){
-      return new Promise(res => setTimeout(res, 300 * Math.pow(2, tries||0)))
-        .then(() => _fetchJson(url, (tries||0) + 1));
-    }
-    throw e;
-  });
-}
-function fetchEvent(label){
-  if(_evCache[label]) return _evCache[label];
-  _evCache[label] = _fetchJson(EVENTS_BASE + "/" + encodeURIComponent(label) + ".json", 0)
-    .then(d => {
-      if(d && d.title_zh) ZH_TITLE[label] = d.title_zh;   // json 有才更新；没有则保留内嵌的全量译文（不洗空）
-      const cbs = _evReady[label] || []; delete _evReady[label];
-      cbs.forEach(f => { try{ f(d); }catch(e){} });
-      return d;
-    })
-    .catch(e => ({label:label, title_zh:"", lines:[], _err:String(e && e.status ? "HTTP "+e.status : e)}));
-  return _evCache[label];
-}
-
-/* ===== 译文缓存精准同步（替代 SW bump；移植自 guide.html v8 设计）=====
- * 开机拉全量版本清单 evtver.json（no-store 直连最新），与本地 lastSeen 比对，
- * 只删除「哈希对不上 / 已被移除」的事件 SW 缓存条目；没改的永久秒出。
- * 缓存有界（一份/事件）、不涨不漏。图片缓存(lil-img)永不碰。
- * 注意：缓存名 'lil-evt-v8' 必须与 sw.js 的 CACHE_EVT 保持一致。 */
-const _EVT_VER_KEY = "lil_evt_lastseen";
-function _syncEvtCache(){
-  if(!('caches' in window)) return;
-  fetch(EVENTS_BASE + "/evtver.json", {cache:'no-store'}).then(r => {
-    if(!r.ok) throw 0;
-    return r.json();
-  }).then(ver => {
-    let seen;
-    try { seen = JSON.parse(localStorage.getItem(_EVT_VER_KEY) || "{}"); } catch(e){ seen = {}; }
-    const dirty = [];
-    for(const id in ver)  if(seen[id] !== ver[id]) dirty.push(id);  // 译文变了 → 该条目失效
-    for(const id in seen) if(!(id in ver))        dirty.push(id);  // 事件被删 → 清残留
-    if(!dirty.length){ localStorage.setItem(_EVT_VER_KEY, JSON.stringify(ver)); return; }
-    caches.open('lil-evt-v8').then(c => {
-      // ⚠️ 内层不要吞掉 delete 的失败：只要有一条没删掉，就不推进 lastSeen，
-      //    否则下次开机 seen[id]===ver[id] 会被判成「没变」，该条目永久失效不了。
-      Promise.all(dirty.map(id =>
-        c.delete(EVENTS_BASE + "/" + encodeURIComponent(id) + ".json")
-      )).then(function(){ localStorage.setItem(_EVT_VER_KEY, JSON.stringify(ver)); }).catch(function(){});
-    }).catch(function(){});
-  }).catch(function(){});
-}
-
-/* ===== 智能预取 + 空闲全量预载（不影响交互） ===== */
-const _ric = window.requestIdleCallback || function(cb){ return setTimeout(function(){ cb({timeRemaining:function(){return 8;}}); }, 200); };
-const _allLabels = [];   // 全部事件 label（懒初始化）
-let _preloadIdx = 0, _preloadStarted = false, _preloadDone = false;
-function _collectLabels(){
-  if(_allLabels.length) return;
-  for(const c of DATA) for(const it of (c.items||[])) if(it.hasContent) _allLabels.push(it.label);
-}
-/* 自适应并发预载：按**实测耗时**自动调，快网跑满、慢网让路。
-   - 起点 6；每 16 个样本评估一次实测平均耗时
-   - 平均 > 1500ms（慢网）→ 降 2（最低 2）：高并发在带宽受限时只是让每个请求更晚完成，
-     总耗时不变，却会抢走正文图片的带宽
-   - 平均 <  400ms（快网）→ 升 2（最高 12）：低并发在快网上跑不满带宽，预载总耗时反而变长
-   - 再叠加 _imagesBusy()：可见区还有图没下完时整体让路 */
-let _PRELOAD_CONCURRENCY = 6;
-const _PC_MIN = 2, _PC_MAX = 12;
-let _pcSamples = [];
-function _pcNote(ms){
-  _pcSamples.push(ms);
-  if(_pcSamples.length < 16) return;
-  let sum = 0; for(const v of _pcSamples) sum += v;
-  const avg = sum / _pcSamples.length;
-  _pcSamples = [];
-  if(avg > 1500 && _PRELOAD_CONCURRENCY > _PC_MIN)
-    _PRELOAD_CONCURRENCY = Math.max(_PC_MIN, _PRELOAD_CONCURRENCY - 2);
-  else if(avg < 400 && _PRELOAD_CONCURRENCY < _PC_MAX)
-    _PRELOAD_CONCURRENCY = Math.min(_PC_MAX, _PRELOAD_CONCURRENCY + 2);
-}
-let _preloadActive = 0;
-function _preloadPump(){
-  if(_preloadIdx >= _allLabels.length && _preloadActive === 0) return;
-  /* 慢网优先保证正文图片：可见区还有图没下完就先让路，别抢带宽 */
-  if(_imagesBusy()){
-    if(!window._pumpWait){
-      window._pumpWait = true;
-      setTimeout(function(){ window._pumpWait = false; _ric(_preloadPump); }, 1000);
-    }
-    return;
+// 只在当前页面保留最近读过的正文。进行中的请求单独合并，失败不占用缓存。
+const recentEvents = new Map(), pendingEvents = new Map();
+const MAX_RECENT = 32;
+function fetchEvent(label, preload = false){
+  if(recentEvents.has(label)){
+    const data = recentEvents.get(label);
+    recentEvents.delete(label);
+    recentEvents.set(label, data);
+    return Promise.resolve(data);
   }
-  while(_preloadActive < _PRELOAD_CONCURRENCY && _preloadIdx < _allLabels.length){
-    const label = _allLabels[_preloadIdx++];
-    _preloadActive++;
-    const _t0 = Date.now();
-    fetchEvent(label).then(() => {
-      _pcNote(Date.now() - _t0);
-      _preloadActive--;
-      if(_preloadIdx >= _allLabels.length && _preloadActive === 0 && !_preloadDone){
-        _preloadDone = true;
-        /* 全量预载完成 → 用最新 ZH_TITLE 重绘当前视图标题。
-           这是自动重绘（不是用户换页），置 _skipScrollTop 免得把正在阅读的人拽回顶部。 */
-        window._skipScrollTop = true;
-        try { _curView && _curView(); } finally { window._skipScrollTop = false; }
+  if(pendingEvents.has(label)) return pendingEvents.get(label);
+  const path = EVENTS_BASE + '/' + encodeURIComponent(label) + '.json';
+  const request = (async () => {
+    for(let attempt = 0; attempt < 2; attempt++){
+      try {
+        const data = await readGuideJson(path, preload ? 'low' : 'high');
+        if(!Array.isArray(data?.lines)) return null;
+        if(data.title_zh && ZH_TITLE[label] !== data.title_zh){
+          ZH_TITLE[label] = data.title_zh;
+          if(!refreshTitleSearch()) refreshTitles();
+        }
+        recentEvents.set(label, data);
+        if(recentEvents.size > MAX_RECENT) recentEvents.delete(recentEvents.keys().next().value);
+        return data;
+      } catch(err){
+        if(preload || attempt || err.status < 500 || !navigator.onLine) break;
+        await new Promise(resolve => setTimeout(resolve, 300));
       }
-      _ric(_preloadPump);
-    }).catch(() => {
-      /* 失败也要回减，否则 _preloadActive 不减、预载泵永久卡死 */
-      _pcNote(Date.now() - _t0);
-      _preloadActive--;
-      _ric(_preloadPump);
-    });
-  }
+    }
+    return null;
+  })().finally(() => pendingEvents.delete(label));
+  pendingEvents.set(label, request);
+  return request;
 }
-/* 首页图片（分类头像 .cicon）全部加载完成后，才启动 JSON 预载——
-   保证首屏图片优先占用连接，不被预载挤到后面 */
-function _startPreload(){
-  if(_preloadStarted) return; _preloadStarted = true;
-  _collectLabels();
-  _afterHomeImages(() => _ric(_preloadPump));
+
+function canPrefetch(){
+  return !document.hidden && navigator.onLine && !navigator.connection?.saveData
+    && !/2g/.test(navigator.connection?.effectiveType || '') && pendingEvents.size < 3;
 }
-function _afterHomeImages(cb){
-  const icons = Array.from(document.querySelectorAll("img.cicon"));
-  if(!icons.length){ cb(); return; }
-  let done = 0, fired = false;
-  const finish = () => { if(!fired){ fired = true; cb(); } };
-  const tick  = () => { if(++done >= icons.length) finish(); };
-  icons.forEach(im => {
-    if(im.complete) tick();
-    else { im.addEventListener("load", tick, {once:true}); im.addEventListener("error", tick, {once:true}); }
-  });
-  setTimeout(finish, 4000);   // 兜底：个别图片异常也不阻塞预载
-}
-/* 预取当前事件的邻居（prev/next 全局链），下次翻页秒开。
-   2026-12-18 修复：旧实现是 fetchEvent(it.prev.title) —— ① 把 title 当成了 label；
-   ② openEvent 传进来的 DATA 条目根本没有 prev/next 字段 → 预取从未真正发生。
-   现在按 label→FLAT 位次取出真正的 prev/next，再经 ci/idx 换算成 label 去预取。 */
-let _LBL2POS = null;
-function _prefetchNeighbors(it){
-  if(!it || !it.label) return;
-  if(!_LBL2POS){
-    _LBL2POS = Object.create(null);
-    for(let i=0;i<FLAT.length;i++) _LBL2POS[FLAT[i].label] = i;
-  }
-  const pos = _LBL2POS[it.label];
-  const cur = (pos !== undefined) ? FLAT[pos] : it;   // 通用场景等不在全局链里的条目用自带 prev/next
-  const go = function(t){
-    if(!t) return;
-    const tc = DATA[t.ci], ti = tc && tc.items ? tc.items[t.idx] : null;
-    if(ti && ti.label && ti.hasContent) fetchEvent(ti.label);
+// 仅预取当前导航栏实际指向的事件或短信。换页后不再启动旧任务。
+function prefetchNeighbors(box){
+  const run = () => {
+    if(!box.isConnected || !canPrefetch()) return;
+    for(const btn of main.querySelectorAll('.evnav [data-lab]')){
+      if(btn.dataset.lab && canPrefetch()) fetchEvent(btn.dataset.lab, true);
+    }
   };
-  go(cur.prev); go(cur.next);
+  if(window.requestIdleCallback) requestIdleCallback(run);
+  else setTimeout(run, 150);
 }
-/* 悬停/触摸预取（2026-12-18）：鼠标移到/手指按到列表项时就把事件 JSON 拉下来，
-   点开时通常已经在 _evCache 里（全量预载完成前尤其明显）。 */
+// 略过鼠标快速扫过的条目，按下时立即预取。
 (function(){
-  let lastLab = '', lastAt = 0;
+  let timer;
   function warm(e){
-    const el = e.target && e.target.closest ? e.target.closest('.item') : null;
-    if(!el) return;
-    const labEl = el.querySelector('[data-lab]');
-    const lab = labEl && labEl.getAttribute('data-lab');
-    if(!lab || lab === lastLab) return;
-    const now = Date.now();
-    if(now - lastAt < 120) return;
-    lastLab = lab; lastAt = now;
-    const t = _itemByLabel(lab);
-    if(t && t.title) fetchEvent(lab);
+    const item = e.target.closest('.item');
+    if(!item || (e.type === 'pointerover' && item.contains(e.relatedTarget))) return;
+    clearTimeout(timer);
+    const label = item.querySelector('[data-lab]')?.dataset.lab;
+    if(!label) return;
+    if(e.type === 'pointerdown'){
+      if(e.button === 0) fetchEvent(label);
+    }
+    else timer = setTimeout(() => {
+      if(item.isConnected && item.matches(':hover') && canPrefetch()) fetchEvent(label, true);
+    }, 100);
   }
-  const mm = document.getElementById('main');
-  if(mm){
-    mm.addEventListener('pointerover', warm, {passive:true});
-    mm.addEventListener('pointerdown', warm, {passive:true});
-  }
+  main.addEventListener('pointerover', warm, {passive:true});
+  main.addEventListener('pointerdown', warm, {passive:true});
 })();
-/* 2026-12-18：开机 3 秒后趁空闲预取短信骨架（82KB gzip，SW 缓存永久命中），
-   首次点开短信不必再等网络。失败静默，真打开短信时会重试。 */
-function _boot(){
-  _syncEvtCache(); setTimeout(_startPreload, 800);
-  setTimeout(function(){ _ric(function(){ _loadSmsSkel().catch(function(){}); }); }, 3000);
-}
-if(document.readyState === "complete") _boot();
-else window.addEventListener("load", _boot);
 
 /* 把 lines 渲染成与原版一致的 DOM 结构：
    对话行(有spk): .l > .s[颜色] + .d   （同原版）
@@ -1659,7 +1456,7 @@ function stripLeadingCode(lines){
   return out.slice(i);
 }
 
-function renderLines(lines, ctx){
+function renderLines(lines, ctx, start = 0, end = lines.length){
   let h = "";
   // 抑制连续重复图片（2026-10-03）：游戏里常有 `scene X / 文本 / scene X / 文本` 这种
   // 反复切到同一张图的写法，连排几张一样的图对读者是噪音。同一张图在最近 5 行内
@@ -1668,7 +1465,7 @@ function renderLines(lines, ctx){
   // 每 300 行独立调用一次 renderLines，跨段时状态重置、同图被重复渲染。
   // 调用方（renderLinesChunked）传同一个 ctx 跨段共享；直接调 renderLines 不传则本地新建（兼容旧路径）。
   const _ctx = ctx || (function(){ const c = { lastImg: null, lastImgAt: -99, ln: -1, lastWasImg: false }; return c; })();
-  for(let _i = 0; _i < lines.length; _i++){
+  for(let _i = start; _i < end; _i++){
     const L = lines[_i];
     _ctx.ln++;
     // 图片行：中英共用，不参与切换
@@ -1752,75 +1549,28 @@ function renderLines(lines, ctx){
       h += '<div class="c zh-l'+nozh+'">'+_fmt(zh)+'</div>';
     }
   }
+  if(ctx) return h;
   return h || '<span class="loading" data-ui="（无正文数据）">'+uiT('（无正文数据）')+'</span>';
 }
 
 /* 分段渲染：大事件分批插入 DOM，首帧先出，避免整页卡住 */
 function renderLinesChunked(lines, contentBox){
   lines = stripLeadingCode(lines);      // 去掉 label 声明行 + 开头空行（仅渲染层，不动数据）
-  const CHUNK = 300;
   const total = lines.length;
-  if(total <= CHUNK){ contentBox.innerHTML = renderLines(lines); return; }
-  contentBox.innerHTML = "";
+  const ctx = {lastImg:null, lastImgAt:-99, ln:-1, lastWasImg:false};
   let pos = 0;
-  // 2026-10-14：去重状态（lastImg/lastImgAt/ln/lastWasImg）必须在分块之间共享，
-  // 否则同图恰好跨 300 行边界时，第二段首行会被当成"新图"再次渲染（用户报 bug）。
-  // 一次性建好 ctx，每段复用。
-  const _ctx = { lastImg: null, lastImgAt: -99, ln: -1, lastWasImg: false };
   function step(){
-    if(!contentBox.isConnected) return;   // 已离开该事件，停止
-    const part = lines.slice(pos, pos + CHUNK);
-    pos += CHUNK;
-    contentBox.insertAdjacentHTML("beforeend", renderLines(part, _ctx));
+    if(!contentBox.isConnected) return;
+    const end = Math.min(pos + 160, total);
+    const html = renderLines(lines, ctx, pos, end);
+    if(!pos) contentBox.innerHTML = html;
+    else if(html) contentBox.insertAdjacentHTML('beforeend', html);
+    pos = end;
     if(pos < total) requestAnimationFrame(step);
+    else if(!contentBox.firstChild) contentBox.innerHTML = renderLines([]);
   }
-  requestAnimationFrame(step);
+  step();
 }
-
-/* 包装 openEvent：正文改为按需 fetch 渲染；标题随 LANG 切换（dispTitle） */
-const _openEvent_orig = openEvent;
-openEvent = function(i, idx, rel){
-  _curView = function(){ openEvent(i, idx, rel); };   // 语言切换重开事件须走包装版（重新 fetch 填正文），否则正文 undefined
-  const c = DATA[i], it = c.items[idx];
-  if(it && it.hasContent){
-    const label = it.label;
-    if(_evCache[label]){
-      /* 已缓存：无缝渲染，完全不出现「加载中」 */
-      _openEvent_orig(i, idx, rel);
-      const contentBox = document.querySelector(".content");
-      Promise.resolve(_evCache[label]).then(d => {
-        if(contentBox && contentBox.isConnected) renderLinesChunked(d.lines || [], contentBox);
-      });
-    } else {
-      /* 未缓存：先出骨架+加载提示，数据就绪后填充 */
-      const savedContent = it.content;
-      it.content = '<span class="loading" data-ui="加载中…">'+uiT('加载中…')+'</span>';
-      _openEvent_orig(i, idx, rel);
-      it.content = savedContent;
-      const contentBox = document.querySelector(".content");
-      (_evReady[label] = _evReady[label] || []).push(function(d){
-        if(contentBox && contentBox.isConnected) renderLinesChunked(d.lines || [], contentBox);
-      });
-      fetchEvent(label);
-    }
-    /* 空闲时预取前后邻居 */
-    _ric(function(){ _prefetchNeighbors(it); });
-  } else {
-    _openEvent_orig(i, idx, rel);
-  }
-};
-
-/* 记录当前视图（含参数），供语言切换时重绘标题（标题随 LANG 切换）。
-   注意：openEvent 已在上方包装并设置 _curView；此处补其余导航入口。 */
-(function(){
-  const _oc = openCat;       openCat = function(i){ _curView = function(){ _oc(i); }; _oc(i); };
-  const _or = openRelease;   openRelease = function(){ _curView = function(){ _or(); }; _or(); };
-  const _ovs = openVersions; openVersions = function(){ _curView = function(){ _ovs(); }; _ovs(); };
-  const _ov = openVersion;   openVersion = function(k){ _curView = function(){ _ov(k); }; _ov(k); };
-  const _os = openSms;       openSms = function(i,k){ _curView = function(){ _os(i,k); }; _os(i,k); };
-  const _rs = runSearch;     runSearch = function(q,m){ _curView = function(){ _rs(q,m); }; _rs(q,m); };
-  const _gh = goHome;        goHome = function(){ _curView = function(){ _gh(); }; _gh(); };
-})();
 
 /* 初始化语言 */
 (function(){
@@ -1845,17 +1595,7 @@ openEvent = function(i, idx, rel){
 </script>
 <script>
 if ('serviceWorker' in navigator) {
-  /* SW 自动更新（2026-10-03 起；v210 重构）：以前只 register 不处理更新，导致「新 SW 装好了
-     但当前页仍由旧 SW 提供内容」，必须手动刷新两次才生效 —— 普通用户不会知道。
-     现在：
-       ① 每次打开主动 reg.update() 查一次新版本
-       ② 新 SW 接管（controllerchange）时自动 reload 一次，用户无感
-       ③ 回到标签页（visibilitychange）/ 从 bfcache 恢复（pageshow persisted）时补查一次更新
-          （60 秒节流），长期开着的标签页也能自己换到新版本
-     ⚠️ 新 SW 的 activate 里不再 navigate 窗口（会和激活流程死锁，详见 sw.js v210 注释），
-        自动重载完全靠这里的 controllerchange；
-        首次访问没有旧 controller 不 reload（避免多余的一次重载），
-        但首次接管后要把 _swHadController 记为 true，否则该标签页以后再遇升级不会自动重载。 */
+  // 旧页面已经受控时，升级接管后仅重载一次。初访不重载。
   var _swHadController = !!navigator.serviceWorker.controller;
   var _swReloading = false;
   navigator.serviceWorker.addEventListener('controllerchange', function(){
@@ -1882,50 +1622,9 @@ if ('serviceWorker' in navigator) {
   }
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) _swCheckUpdate(); });
   window.addEventListener('pageshow', function(ev){ if (ev.persisted) _swCheckUpdate(); });
-  navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).then(function(reg){
-    _swLastCheck = Date.now();
-    try { var p = reg.update(); if (p && p.catch) p.catch(function(){}); } catch(e){}
-  }).catch(function(){});
+  navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).catch(function(){});
 }
 </script>
-
-<script>
-/* ===== 上下事件导航：补齐 prev/next 的 label（2026-09-16）=====
-   build_nav.py 注入的 ORDER 里 prev/next 只有 {ci,idx,title}，缺 label，
-   导致导航按钮 data-lab 为空 → 切语言时标题不刷新、且永远显示英文。
-   这里按 ci:idx 建全局 label 索引并回填；不动数据源、不改 build_nav.py。 */
-(function(){
-  function fillNavLabels(){
-    var map = {};
-    function reg(e){ if(e && e.label && map[e.ci+':'+e.idx]===undefined) map[e.ci+':'+e.idx]=e.label; }
-    function regList(l){ (l||[]).forEach(reg); }
-    function patch(e){
-      if(!e) return;
-      if(e.prev && !e.prev.label) e.prev.label = map[e.prev.ci+':'+e.prev.idx] || '';
-      if(e.next && !e.next.label) e.next.label = map[e.next.ci+':'+e.next.idx] || '';
-    }
-    function patchList(l){ (l||[]).forEach(patch); }
-    try{
-      DATA.forEach(function(c){ regList(c.items); regList(c.sms); });
-      if(typeof ORDER    !== 'undefined') regList(ORDER);
-      if(typeof FLAT     !== 'undefined') regList(FLAT);
-      if(typeof RELEASE  !== 'undefined') regList(RELEASE.items);
-      if(typeof VERSIONS !== 'undefined') VERSIONS.forEach(function(v){ regList(v.items); });
-      DATA.forEach(function(c){ patchList(c.items); patchList(c.sms); });
-      if(typeof ORDER    !== 'undefined') patchList(ORDER);
-      if(typeof FLAT     !== 'undefined') patchList(FLAT);
-      if(typeof RELEASE  !== 'undefined') patchList(RELEASE.items);
-      if(typeof VERSIONS !== 'undefined') VERSIONS.forEach(function(v){ patchList(v.items); });
-    }catch(e){}
-  }
-  fillNavLabels();
-  window._fillNavLabels = fillNavLabels;
-  /* 预载完成后 ZH_TITLE 可能有更新 → 再补一次并就地刷新标题 */
-  try{ if(window.requestIdleCallback) requestIdleCallback(function(){ fillNavLabels(); try{refreshTitles();}catch(e){} }); }catch(e){}
-  setTimeout(function(){ fillNavLabels(); try{refreshTitles();}catch(e){} }, 3000);
-})();
-</script>
-
 
 <script>
 /* ===== 切语言保持正文阅读位置（2026-09-16）=====
@@ -1998,7 +1697,8 @@ window.__imgRetry = function(el){
   var n = parseInt(el.dataset.retry || '0', 10);
   if (n >= 2) return;
   el.dataset.retry = String(n + 1);
-  var base = (el.getAttribute('src') || '').split('?')[0];
+  var full = el.getAttribute('src') || '';
+  var base = full.split('?')[0];
   if (!base) return;
   /* 先把 SW 图片缓存里这条坏条目定点删掉（只删出错的那张，不整库重下），
      再换 URL 回源。否则坏条目会一直留在缓存里，下次进同一事件还会再中一次。 */
@@ -2007,7 +1707,6 @@ window.__imgRetry = function(el){
       caches.keys().then(function(ks){
         ks.forEach(function(k){
           if (k.indexOf('lil-img') !== 0) return;
-          var full = el.getAttribute('src') || '';
           caches.open(k).then(function(c){ c.delete(base).catch(function(){}); if(full && full !== base) c.delete(full).catch(function(){}); }).catch(function(){});
         });
       }).catch(function(){});
@@ -2017,64 +1716,6 @@ window.__imgRetry = function(el){
 };
 </script>
 
-<script>
-/* ===== 慢网图片优化（2026-09-16）=====
-   ① _imagesBusy()：可见区附近还有图片没下完 → JSON 全量预载主动让路。
-   ② __imgPrefetch()：正文渲染完后，后台**逐张**预取本事件视口下方的图片
-      （并发 1、priority:low），经 SW 缓存后滚动到即秒出。
-      ⚠️ 只取视口下方的：视口附近的浏览器正在加载，重复 fetch 反而抢带宽。 */
-function _imagesBusy(){
-  const box = document.querySelector('.content');
-  if(!box) return false;
-  const bt = box.getBoundingClientRect();
-  const imgs = box.querySelectorAll('img');
-  for(let i = 0; i < imgs.length; i++){
-    const im = imgs[i];
-    if(im.complete) continue;
-    const r = im.getBoundingClientRect();
-    if(r.bottom > bt.top - 300 && r.top < bt.bottom + 300) return true;
-  }
-  return false;
-}
-
-let __imgPrefetchToken = 0;
-function __imgPrefetch(box){
-  if(!box) return;
-  const token = ++__imgPrefetchToken;          // 换事件即作废旧任务
-  const run = function(){
-    if(token !== __imgPrefetchToken || !box.isConnected) return;
-    const imgs = Array.from(box.querySelectorAll('img'));
-    if(!imgs.length) return;
-    const bt = box.getBoundingClientRect();
-    let i = 0;
-    (function step(){
-      if(token !== __imgPrefetchToken || !box.isConnected) return;
-      if(i >= imgs.length) return;
-      const el = imgs[i++];
-      const r = el.getBoundingClientRect();
-      if(r.top < bt.bottom + 300 || el.complete){ setTimeout(step, 0); return; }  // 视口附近的跳过
-      const src = el.getAttribute('src');
-      if(!src){ setTimeout(step, 0); return; }
-      let pr;
-      try { pr = fetch(src, {priority: 'low'}); } catch(e){ pr = fetch(src); }
-      pr.then(function(){ setTimeout(step, 150); })
-        .catch(function(){ setTimeout(step, 400); });   // 失败就慢点再试下一张，不卡死
-    })();
-  };
-  /* 等首屏可见图先下完，再开始后台预取 */
-  setTimeout(function(){ try { _ric(run); } catch(e){ run(); } }, 2000);
-}
-
-/* 包装 renderLinesChunked：正文渲染完成后自动安排图片预取（覆盖事件/短信等所有渲染入口） */
-(function(){
-  if(typeof renderLinesChunked !== 'function') return;
-  const _orig = renderLinesChunked;
-  window.renderLinesChunked = function(lines, contentBox){
-    _orig(lines, contentBox);
-    try { __imgPrefetch(contentBox); } catch(e){}
-  };
-})();
-</script>
 <script>
 /* ===== 大图查看器（lightbox，2026-10-03）=====
    点正文里的图片 → 全屏查看；←/→ 在本事件内部翻页（头尾不循环、禁用按钮）；
