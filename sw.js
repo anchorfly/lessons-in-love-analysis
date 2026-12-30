@@ -463,7 +463,7 @@ function _imgParts(req) {
   const u = new URL(req.url);
   const m = u.pathname.match(/^(.*?)\/pic\/(.+)$/);
   if (!m) return null;
-  return { origin: u.origin, prefix: m[1], rest: m[2] };
+  return { origin: u.origin, prefix: m[1], rest: m[2], search: u.search };
 }
 function _imgOldReq(req) {
   const p = _imgParts(req);
@@ -473,7 +473,8 @@ function _imgOldReq(req) {
 function _imgRepoUrl(req) {
   const p = _imgParts(req);
   if (!p) return null;
-  return IMG_REPO_BASE + 'pic/' + p.rest;
+  // 与首次直连图片仓库时的地址一致，复用 HTTP 缓存并保留换图、重试参数。
+  return IMG_REPO_BASE + 'pic/' + p.rest + p.search;
 }
 
 async function cacheFirstImg(req) {
